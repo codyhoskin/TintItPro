@@ -6,6 +6,7 @@ const SITE_URL = "https://tintitpro.ca";
 const serviceUrls = [
   "/",
   "/commercial-films",
+  "/estimator",
   "/image-gallery",
   "/resources",
   "/tuffskin",

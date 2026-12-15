@@ -129,7 +129,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
         <div className={styles.articleCta}>
           <p>Want advice for your space?</p>
           <Link href={post.relatedHref}>{post.relatedLabel} →</Link>
-          <Link href="/#estimator">Get a preliminary estimate →</Link>
+          <Link href="/estimator">Get a preliminary estimate →</Link>
         </div>
       </article>
     </main>

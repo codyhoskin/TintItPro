@@ -27,6 +27,45 @@ export type ResourcePost = {
 
 export const resourcePosts: ResourcePost[] = [
   {
+    slug: "tuffskin-countertop-protection-cost-calgary",
+    title: "How Much Does TuffSkin® Cost in Calgary?",
+    description: "Estimate TuffSkin countertop protection for a Calgary kitchen island or vanity using Tint It Pro’s $45 per square foot rate and $349 project minimum.",
+    category: "Stone protection",
+    readTime: "2 min read",
+    publishedTime: "2026-12-15",
+    modifiedTime: "2026-12-15",
+    keywords: ["TuffSkin cost Calgary", "marble countertop protection film price"],
+    intro: "Tint It Pro’s online estimator uses $45 CAD per square foot for TuffSkin® countertop protection, with a $349 minimum for the whole project. An 8-foot by 3-foot marble island measures 24 square feet, so the preliminary estimate is $1,080.",
+    sections: [
+      {
+        heading: "What if I only want to protect a vanity?",
+        paragraphs: [
+          "A 36-by-24-inch vanity measures 6 square feet. At $45 per square foot, that comes to $270, so the $349 minimum applies if the vanity is the entire project.",
+          "If you include that vanity with the island above, the combined area is 30 square feet. The estimate is $1,350, not $1,429, because the minimum applies once to the project.",
+        ],
+      },
+      {
+        heading: "How to measure an L-shaped kitchen counter",
+        paragraphs: [
+          "Picture a line across the counter where the two runs meet. Measure one run all the way into the corner, then start the second at that line so you count the corner only once.",
+          "In Estimator Pro, choose Counters and enter each rectangle in inches on its own card. Use quantity for identical pieces. For example, two 60-by-24-inch runs total 20 square feet, or $900 before any equipment charges.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Should I subtract the sink opening?",
+        answer: "For a preliminary estimate, use the full rectangle and flag the sink when you request a quote. The calculator does not model cutouts or curved edges.",
+      },
+      {
+        question: "Is the online estimate a final quote?",
+        answer: "No. The online estimate is preliminary. An on-site consultation costs $75 plus GST and is fully credited toward your project if you proceed.",
+      },
+    ],
+    relatedHref: "/tuffskin",
+    relatedLabel: "Explore TuffSkin® countertop protection",
+  },
+  {
     slug: "residential-window-tinting-cost-calgary",
     title: "How Much Does Residential Window Tinting Cost in Calgary?",
     description:

@@ -117,7 +117,7 @@
 }
 
 .progressStepActive .stepNumber {
-  color: #ffffff;
+  color: var(--estimator-on-accent, #ffffff);
   background: var(--secondary);
 }
 
@@ -734,6 +734,7 @@
 }
 
 .equipmentCardSelected .equipmentCheck {
+  color: var(--estimator-on-accent, #ffffff);
   border-color: var(--secondary);
   background: var(--secondary);
 }
@@ -816,7 +817,7 @@
 }
 
 .primaryButton {
-  color: #ffffff;
+  color: var(--estimator-on-accent, #ffffff);
   background: var(--secondary);
 }
 

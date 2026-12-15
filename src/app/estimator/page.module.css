@@ -1,0 +1,63 @@
+.copy a.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.copy a.home:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.page {
+  padding: clamp(7rem, 10vw, 10rem) 0 5rem;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.page > section:first-of-type {
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.page > section[aria-labelledby="estimator-title"] > div {
+  --background: #0c1b34;
+  --foreground: #f5f9ff;
+  --text-muted: #bfd0e6;
+  --secondary: #79baff;
+  --estimator-on-accent: #071831;
+  color: var(--foreground);
+  color-scheme: dark;
+  box-shadow: 0 20px 52px rgb(7 24 52 / 18%);
+}
+
+.copy {
+  width: min(1080px, 88%);
+  margin-inline: auto;
+}
+
+.copy h1 {
+  font-size: clamp(1.85rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.copy h2 {
+  margin-top: 1.5rem;
+  font-size: 1.35rem;
+}
+
+.copy p {
+  max-width: 74ch;
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+.copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

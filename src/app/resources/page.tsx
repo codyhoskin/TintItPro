@@ -81,7 +81,7 @@ export default function ResourcesPage() {
           <h2>Get a preliminary estimate for your space.</h2>
         </div>
         <div className={styles.ctaActions}>
-          <Link href="/#estimator" className={styles.primaryAction}>
+          <Link href="/estimator" className={styles.primaryAction}>
             Open Estimator Pro
           </Link>
           <Link href="/windowfilm" className={styles.secondaryAction}>

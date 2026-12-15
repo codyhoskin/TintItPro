@@ -310,6 +310,7 @@ const Footer = () => {
           <Link href="/windowfilm">Residential Window Tinting Calgary</Link>
           <Link href="/commercial-films">Commercial Window Film</Link>
           <Link href="/tuffskin">Stone & Glass Protection</Link>
+          <Link href="/estimator">Estimator Pro</Link>
           <Link href="/resources">Window Film & Protection Guides</Link>
         </nav>
         <div className={styles.bottomLinks}>

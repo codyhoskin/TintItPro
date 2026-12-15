@@ -197,6 +197,11 @@ const imageSrc =
           energy, privacy and security solutions for businesses through our{" "}
           <Link href="/commercial-films">commercial window film installation</Link>.
         </p>
+        <p>
+          <Link href="/resources/tuffskin-countertop-protection-cost-calgary" className={styles.galleryTextLink}>
+            See TuffSkin® pricing for Calgary kitchen islands and vanities
+          </Link>
+        </p>
         <Link href="/tuffskin-image-gallery" className={styles.galleryTextLink}>
           Browse our Calgary TuffSkin project gallery
         </Link>
