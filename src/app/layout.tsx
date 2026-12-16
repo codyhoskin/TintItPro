@@ -167,8 +167,9 @@ gtag('config', '${GOOGLE_ANALYTICS_ID}');`}
         </Script>
         <StructuredData data={businessStructuredData} />
         <ThemeProviderWrapper>
+          <a className="skip-content" href="#page-content">Skip to main content</a>
           <Header />
-          {children}
+          <div id="page-content" tabIndex={-1}>{children}</div>
           <Footer />
           {process.env.NODE_ENV === "development" && <PerformanceMonitor />}
         </ThemeProviderWrapper>

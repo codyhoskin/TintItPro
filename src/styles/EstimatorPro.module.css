@@ -572,7 +572,7 @@
   background: linear-gradient(
     90deg,
     var(--secondary) 0 var(--slider-progress),
-    color-mix(in srgb, var(--foreground) 12%, var(--background)) var(--slider-progress) 100%
+    color-mix(in srgb, var(--foreground) 58%, var(--background)) var(--slider-progress) 100%
   );
   background-size: 100% 6px;
   background-position: center;
@@ -586,6 +586,8 @@
 }
 
 .measurementField input[type="range"]:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 14%, transparent);
 }
 
@@ -668,6 +670,10 @@
 .filmPicker select option {
   color: #171717;
   background: #ffffff;
+}
+
+.estimatorShell :is(.counterControl, .filmPicker, .addSurfaceRow button, .equipmentCheck) {
+  border-color: color-mix(in srgb, var(--foreground) 60%, var(--background));
 }
 
 .equipmentFieldset {

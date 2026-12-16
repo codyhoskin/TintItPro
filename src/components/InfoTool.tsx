@@ -61,12 +61,11 @@ const InfoTooltip: React.FC = () => {
       <button
         type="button"
         className={styles.infoButton}
-        aria-label="How Estimator Pro works"
         aria-expanded={showInfo}
         aria-controls="estimator-how-it-works"
         onClick={() => setShowInfo((current) => !current)}
       >
-        <FaInfoCircle />
+        <FaInfoCircle aria-hidden="true" />
         How it works
       </button>
 
@@ -88,7 +87,7 @@ const InfoTooltip: React.FC = () => {
             onClick={() => setShowInfo(false)}
             aria-label="Close estimator guide"
           >
-            <FaTimes />
+            <FaTimes aria-hidden="true" />
           </button>
         </div>
 
@@ -100,7 +99,7 @@ const InfoTooltip: React.FC = () => {
                 <strong>{step.title}</strong>
                 <p>{step.description}</p>
               </div>
-              <FaCheck />
+              <FaCheck aria-hidden="true" />
             </li>
           ))}
         </ol>

@@ -60,17 +60,17 @@ export default function Landing() {
 
     <InfoCard.Wrapper>
     <InfoCard
-      icon={<FaShieldAlt size={40} className="text-secondary" />}
+      icon={<FaShieldAlt aria-hidden="true" size={40} className="text-secondary" />}
       title="Long-Term Surface Protection"
       subtitle="Protect your windows and natural stone from daily wear, damage, and environmental exposure."
     />
     <InfoCard
-      icon={<FaWater size={40} className="text-secondary" />}
+      icon={<FaWater aria-hidden="true" size={40} className="text-secondary" />}
       title="Reduce Maintenance & Cleaning"
       subtitle="Keep shower glass, railings, and surfaces looking clean with less effort and no harsh chemicals"
     />
     <InfoCard
-      icon={<MdWbSunny size={40} className="text-secondary" />}
+      icon={<MdWbSunny aria-hidden="true" size={40} className="text-secondary" />}
       title="Improve Comfort & Performance"
       subtitle="Reduce heat, UV damage, and glare while protecting interiors and improving overall comfort."
     />

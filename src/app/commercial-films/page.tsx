@@ -58,22 +58,22 @@ const CommercialWindowTinting: React.FC = () => {
         <h2 style={{padding: "20px"}}>Commercial Film Options</h2>
         <div className={styles.cardGrid}>
           <div className={styles.card}>
-            <FaSun size={36} />
+            <FaSun aria-hidden="true" size={36} />
             <h3>Solar Control Film</h3>
             <p>Reduces heat and cooling costs while improving comfort.</p>
           </div>
           <div className={styles.card}>
-            <FaEyeSlash size={36} />
+            <FaEyeSlash aria-hidden="true" size={36} />
             <h3>Decorative Film</h3>
             <p>Stylish frosted or branded films for interior and exterior glass.</p>
           </div>
           <div className={styles.card}>
-            <FaSprayCan size={36} />
+            <FaSprayCan aria-hidden="true" size={36} />
             <h3>Anti-Graffiti Film</h3>
             <p>Protects glass against tagging, scratching, and vandalism.</p>
           </div>
           <div className={styles.card}>
-            <FaShieldAlt size={36} />
+            <FaShieldAlt aria-hidden="true" size={36} />
             <h3>Security Film</h3>
             <p>Strengthens glass to help prevent break-ins and injuries.</p>
           </div>
@@ -176,7 +176,7 @@ const CommercialWindowTinting: React.FC = () => {
           For houses and condominiums, explore our{" "}
           <a href="/windowfilm">residential window tinting services</a>. Protect marble,
           quartz and other stone surfaces with our{" "}
-          <a href="/tuffskin">TuffSkin surface protection installation</a>.
+          <a href="/tuffskin">TuffSkin surface protection installation</a>. For easier cleaning of partitions and canopies, explore <a href="/glass-surface-coatings">commercial glass coatings</a>.
         </p>
       </section>
 

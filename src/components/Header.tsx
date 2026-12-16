@@ -34,7 +34,7 @@ const Header: React.FC = () => {
 
       {/* Desktop Navigation */}
       <nav className={styles.nav} aria-label="Main navigation">
-       <Link href="/#home" aria-label="Navigate to Home">Home</Link>
+       <Link href="/#home">Home</Link>
 
 
 
@@ -50,16 +50,16 @@ const Header: React.FC = () => {
           </button>
           {desktopDropdownOpen && (
             <div className={styles.dropdownMenu}>
-              <a href="/windowfilm" aria-label="Navigate to residential window tinting page.">Residential Window Tinting</a>
-              <a href="/commercial-films" aria-label="Navigate to commercial-films page.">Commercial Window Films</a>
-              <a href="/tuffskin" aria-label="Navigate to tuffskin page.">Stone Protection (TuffSkin®)</a>
-              <Link href="/tuffskin" aria-label="Navigate to Tuffskin page.">Glass Protection</Link>
+              <a href="/windowfilm">Residential Window Tinting</a>
+              <a href="/commercial-films">Commercial Window Films</a>
+              <a href="/tuffskin">Stone Protection (TuffSkin®)</a>
+              <Link href="/glass-surface-coatings">Glass &amp; Surface Coatings</Link>
             </div>
           )}
         </div>
-        <Link href="/#estimator" aria-label="Navigate to estimator section.">Get a Quote</Link>
-        <Link href="/#reviews" aria-label="Navigate to reviews section.">Reviews</Link>
-        <Link href="/#faq" aria-label="Navigate to FAQ section.">FAQ</Link>
+        <Link href="/#estimator">Get a Quote</Link>
+        <Link href="/#reviews">Reviews</Link>
+        <Link href="/#faq">FAQ</Link>
       </nav>
 
 
@@ -72,9 +72,8 @@ const Header: React.FC = () => {
         <a
           href="https://tintitpro.setmore.com/"
           className={styles.ctaButton}
-          aria-label="Get your quote today"
         >
-          <FaClipboard size={20} style={{ marginRight: "8px", marginBottom: "-4px" }} />
+          <FaClipboard aria-hidden="true" size={20} style={{ marginRight: "8px", marginBottom: "-4px" }} />
            Request a Consultation
         </a>
       </div>
@@ -87,7 +86,7 @@ const Header: React.FC = () => {
           onClick={handleMenuToggle}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          {menuOpen ? <X aria-hidden="true" size={28} /> : <Menu aria-hidden="true" size={28} />}
         </button>
       </div>
 
@@ -98,7 +97,7 @@ const Header: React.FC = () => {
           onClick={handleMenuClose}
           aria-label="Close mobile menu"
         >
-          <X size={32} />
+          <X aria-hidden="true" size={32} />
         </button>
 
         <nav className={styles.mobileNav} aria-label="Mobile navigation">
@@ -119,16 +118,16 @@ const Header: React.FC = () => {
             </button>
             {mobileDropdownOpen && (
               <div className={`${styles.dropdownMenu} ${styles.mobileDropdownMenu}`}>
-                <a href="/windowfilm" aria-label="Navigate to residential window tinting page." onClick={handleMenuClose}>Residential Window Tinting</a>
-                <a href="/commercial-films" aria-label="Navigate to commercial films section." onClick={handleMenuClose}>Commercial Window Films</a>
-                <a href="/tuffskin" aria-label="Navigate to tuffskin section." onClick={handleMenuClose}>Stone Protection (TuffSkin®)</a>
-                <Link href="/tuffskin" aria-label="Navigate to tuffskin section." onClick={handleMenuClose}>Glass Protection</Link>
+                <a href="/windowfilm" onClick={handleMenuClose}>Residential Window Tinting</a>
+                <a href="/commercial-films" onClick={handleMenuClose}>Commercial Window Films</a>
+                <a href="/tuffskin" onClick={handleMenuClose}>Stone Protection (TuffSkin®)</a>
+                <Link href="/glass-surface-coatings" onClick={handleMenuClose}>Glass &amp; Surface Coatings</Link>
               </div>
             )}
           </div>
 
-          <Link href="/#reviews" aria-label="Navigate to reviews section." onClick={handleMenuClose}>Reviews</Link>
-          <Link href="/#faq" aria-label="Navigate to FAQ section." onClick={handleMenuClose}>FAQ</Link>
+          <Link href="/#reviews" onClick={handleMenuClose}>Reviews</Link>
+          <Link href="/#faq" onClick={handleMenuClose}>FAQ</Link>
         </nav>
 
         {/* Mobile CTA */}
@@ -145,7 +144,6 @@ const Header: React.FC = () => {
   <Link
     href="/#estimator"
     className={styles.ctaButton1}
-    aria-label="Get your quote today"
     style={{
       display: "inline-flex",
       alignItems: "center",
@@ -167,7 +165,6 @@ const Header: React.FC = () => {
   <a
     href="https://tintitpro.setmore.com/"
     className={styles.ctaButton}
-    aria-label="Get your quote today"
     style={{
       display: "inline-flex",
       alignItems: "center",
@@ -182,7 +179,7 @@ const Header: React.FC = () => {
       textDecoration: "none",
     }}
   >
-    <FaClipboard style={{ marginRight: "8px" }} />
+    <FaClipboard aria-hidden="true" style={{ marginRight: "8px" }} />
       Request a Consultation
   </a>
 </div>

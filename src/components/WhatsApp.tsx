@@ -21,7 +21,6 @@ const WhatsAppButton = () => {
         onClick={handleClick}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        aria-label="Text us on WhatsApp"
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -40,7 +39,7 @@ const WhatsAppButton = () => {
           whiteSpace: 'nowrap',
         }}
       >
-        <FaWhatsapp size={18} />
+        <FaWhatsapp aria-hidden="true" size={18} />
         <span
           style={{
             display: 'inline-block',

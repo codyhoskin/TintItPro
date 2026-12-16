@@ -15,7 +15,7 @@ const faqs: FAQItem[] = [
   {
     question: "What services do you offer?",
     answer:
-      "We offer professional SolarGard® window tinting and TuffSkin® surface protection services, decorative film, anti-graffiti films & more..",
+      "We install residential and commercial window film, TuffSkin® for natural stone, and protective coatings for shower glass, railings, partitions and compatible hard surfaces in Calgary.",
   },
   {
     question: "Where are you located?",
@@ -77,15 +77,18 @@ export default function FAQChat() {
         {faqs.map((faq, idx) => (
           <div key={idx} className={styles.chatGroup}>
             {/* Question bubble */}
-            <div
+            <button
+              type="button"
+              aria-expanded={openIndex === idx}
+              style={{ width: "100%", background: "none", border: 0, font: "inherit", color: "inherit", textAlign: "left" }}
               className={`${styles.messageRow} ${styles.userRow}`}
               onClick={() => handleClick(idx)}
             >
-              <div className={styles.avatarUser}>You</div>
-              <div className={`${styles.bubble} ${styles.question}`}>
+              <span className={styles.avatarUser} aria-hidden="true">You</span>
+              <span className={`${styles.bubble} ${styles.question}`}>
                 {faq.question}
-              </div>
-            </div>
+              </span>
+            </button>
 
             {/* Typing bubble */}
             <AnimatePresence>

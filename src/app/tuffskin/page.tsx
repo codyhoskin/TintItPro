@@ -1,79 +1,38 @@
 "use client";
 
 import React from "react";
-import FrequentlyAskedQuestions from "@/components/FrequentlyAskedQuestions";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
-import TitleSection from "@/components/TitleSection";
 import MovieViewingComponent from "@/components/MovieComponent2";
-import { MdPhotoLibrary } from "react-icons/md";
-import { useTheme } from "next-themes";
 import { motion, useReducedMotion } from "framer-motion";
 
-const generalFAQ = [
-  {
-    question: "What is TuffSkin®?",
-    answer:
-      "TuffSkin® is a proprietary stone laminate made from high-tech polyester that is gas-permeable but liquid-impermeable. Our hard coat technology resists abrasions and provides a long product life. TuffSkin® adhesive is explicitly designed to work with stone to be removable and replaceable. In doing so, stone restoration is a thing of the past.",
-  },
-  {
-    question: "Why TuffSkin®?",
-    answer:
-      "Calcium-based Stones like Marble, Onyx, and Travertines etch and stain very easily, sometimes faster than they can be wiped away. No liquid sealer can prevent this issue. TuffSkin® has been providing complete etch and stain protection since 2006.",
-  },
-  {
-    question: "Will TuffSkin® protect my counters from direct heat?",
-    answer:
-      "Yes, it can take the heat and stay in the kitchen. In the bathroom, blow dryers and curling irons do not affect TS. It can withstand heat up to 204 degrees Celsius/400 degrees Fahrenheit.",
-  },
-  {
-    question: "How long will my TuffSkin® last?",
-    answer:
-      "Historically, the decision to replace TuffSkin® is an aesthetic determination based upon personal preference. Hotels are replaced every 8-10 years, busy restaurants and bars every 1-5 years, and residential customers every 4-8 years. Regardless of when the decision is made to replace TuffSkin®, the product's performance will remain acid, alkaline, water, and oil-proof for as long as TuffSkin® is protecting the surface.",
-  },
-  {
-    question: "What finishes are available for TuffSkin®?",
-    answer:
-      "Satin or Gloss are the two finishes available. Satin is used for a honed finish where Gloss is used for a polished finish.",
-  },
-  {
-    question: "Does TuffSkin® wrap around the edge of the stone?",
-    answer:
-      "No, TuffSkin® protects the countertop's surface, slab backsplashes, and waterfall edges, which are the main areas where damage may occur.",
-  },
-  {
-    question: "Does TuffSkin® peel?",
-    answer:
-      "TuffSkin® never peels on its own, but humans can peel it back with some effort. We have seen this in Bars, especially gaming bars. These types of installations require staff to review them monthly. We see no issues in home or hotel room installations. TuffSkin® is a better way to maintain these surfaces.",
-  },
-  {
-    question: "What will my countertops look like with TuffSkin® installed?",
-    answer:
-      "Clients often report that their stone looks remarkable with TS’s color-enhancing effect. Satin enhances a honed finish, while gloss enhances a polished finish.",
-  },
-  {
-    question: "What other surfaces can TuffSkin® protect?",
-    answer:
-      "Aside from natural stone surfaces, TuffSkin® can protect any flat surface needing protection. From engineered stone like quartz, metal, glass, and other flat surfaces.",
-  },
-  {
-    question: "Care & 10-Year Warranty",
-    answer: (
-      <a
-        href="https://www.tuffskin.com/care-and-warranty/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.faqLink}
-      >
-        View Care Instructions and Warranty
-      </a>
-    ),
-  },
+import Inquiry from "./Inquiry";
+
+const booking = "https://tintitpro.setmore.com/book?products=36313560-64bb-4834-b488-5387d1cbc551&staff=8e93b868-8097-400a-815e-d55d1a47ab9c&staffSelected=false&step=additional-products&type=service";
+const questions = [
+  ["Can you prevent marble from etching and staining?", "TuffSkin® provides a protective barrier that helps prevent acid etching and staining on suitable, covered natural stone surfaces. Its performance is subject to proper installation, care and the manufacturer’s warranty terms."],
+  ["What is the difference between TuffSkin® and a liquid stone sealer?", "A penetrating sealer reduces absorption but does not stop acid etching. TuffSkin® is a replaceable protective laminate applied to the stone surface."],
+  ["Does TuffSkin® change the appearance of marble?", "It is transparent, but the Satin and Gloss finishes can change the sheen or appearance of the stone. We recommend looking at samples on your own surface before choosing."],
+  ["Is TuffSkin® scratch-proof?", "No. It is designed to help protect the underlying stone, but the film itself can show scratches and wear. Use cutting boards, trivets and appropriate cleaning products."],
+  ["Can I put hot cookware directly on TuffSkin®?", "We recommend using trivets or heat-resistant pads under hot cookware. Follow the current manufacturer care instructions rather than treating the film or stone as heatproof."],
+  ["How long does TuffSkin® last, and can it be replaced?", "Its appearance and usable life depend on the type and intensity of use. It is designed to be professionally removed and replaced when wear becomes cosmetically noticeable. Replacement timing is not guaranteed."],
+  ["What surfaces are best suited to TuffSkin®?", "Our specialty is marble, onyx and other suitable natural stone. We assess the surface, finish and condition before recommending a film. Quartz may be considered case by case, but it is not our primary focus."],
+  ["Can TuffSkin® be installed on existing or damaged marble?", "Yes, if the stone is suitable and properly prepared. Existing etches, stains or damage may require restoration first; the film is not a restoration product and does not conceal all imperfections."],
+  ["Does the film cover edges and waterfalls?", "Suitable flat waterfall faces and slab backsplashes can be protected separately. Standard TuffSkin® is not wrapped around rounded edges or corners."],
+  ["What is covered by the TuffSkin® warranty?", "The manufacturer offers 10-year coverage for qualifying interior applications, including etching and staining of the protected surface and specified product defects. Scratching and peeling are excluded. Refer to the current written warranty for complete terms."],
+  ["How much does TuffSkin® cost in Calgary?", "Pricing depends on the stone, measurements, amount of film required and complexity of installation. Send us photos and dimensions to discuss your project, or book a consultation for a custom estimate."],
+  ["Where can I get TuffSkin® installed in Calgary?", "Tint It Pro supplies and installs TuffSkin® in Calgary and the surrounding communities for qualifying residential and commercial natural stone projects. Request a consultation to discuss your surface."],
+];
+
+const projects = [
+  ["TuffSkin11.jpg", "Kitchen island", "Light stone island with veining continuing down the end panel", "The veining continues from the worktop down the waterfall face. Each flat plane needs its own measurement and separate piece of film."],
+  ["TuffSkin40.JPG", "Bathroom vanity", "Pale stone vanity with two inset basins", "The narrow strips of stone around the two basins are part of the layout. Include both sink openings in your photos and measure the full counter."],
+  ["IMG_1588.JPG", "Bar counter", "Veined bar counter with a dark sink and tiled backsplash", "The sink and tap interrupt the work surface. A photo from above helps us plan the cuts around these fixtures."],
 ];
 
 const TuffSkinPage: React.FC = () => {
-  const { theme } = useTheme();
+
   const reducedMotion = useReducedMotion();
   const reveal = reducedMotion
     ? {}
@@ -84,130 +43,115 @@ const TuffSkinPage: React.FC = () => {
       };
   const revealTransition = { duration: 0.6, ease: "easeOut" as const };
 
-const imageSrc =
-    theme === "light"
-      ? "/images/tuffskin-web.jpg" // black logo for light mode
-      : "/images/TuffSkin-logo-whtpurp.png";
-
-    
   return (
     <main className={styles.pageWrapper}>
-      {/* Hero Images */}
-      <motion.section className={styles.heroSection} {...reveal}>
-        <Image src={imageSrc} alt="TuffSkin® Surface Protection" width={300} height={90} className={styles.themedLogo}/>
-
+      <section className={styles.heroSection}>
+        <Image className={styles.cover} src="/images/tuffskin/IMG_2177.JPG" alt="Veined stone kitchen island and matching backsplash" fill sizes="100vw" preload />
+        <nav aria-label="Breadcrumb"><Link href="/">Home</Link> &nbsp; / &nbsp; TuffSkin®</nav>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Stone surface protection · Calgary</p>
-          <h1>TuffSkin® Marble &amp; Stone Countertop Protection in Calgary</h1>
-          <p>
-            Preserve luxury marble, onyx, travertine and quartz surfaces with a
-            removable protective film engineered to resist etching, staining,
-            moisture and everyday wear.
-          </p>
+          <Image src="/images/TuffSkin-logo-whtpurp.png" alt="TuffSkin® Surface Protection" width={300} height={90} className={styles.themedLogo}/>
+          <h1><span>TuffSkin®</span> Marble &amp; Natural Stone<br/> Countertop Protection <em>in Calgary</em></h1>
+          <p>Tint It Pro professionally installs TuffSkin® to help protect marble, onyx and other natural stone from etching and staining.</p>
+          <div className={styles.actions}>
+            <a className={styles.button} href={booking}>Request a consultation <span aria-hidden="true">↗</span></a>
+            <Link href="#projects">View our projects ↓</Link>
+          </div>
         </div>
-
+      </section>
+      <section className={styles.overview}>
         <div className={styles.introPanel}>
-          <p>
-            <strong>What is TuffSkin® countertop protection?</strong> Tint It Pro is
-            a certified Calgary installer of natural stone protection film for marble,
-            onyx, travertine, quartz and other flat surfaces. TuffSkin® creates a
-            removable, replaceable barrier against etching, staining, heat and
-            moisture for kitchens, bathrooms, restaurants and hotels.
-          </p>
-        </div>
-        <Image src="/images/tuffskin-header2.png" alt="TuffSkin® Sample" width={700} height={180} className={styles.roundedImage}/>
+          <small>Surface protection</small>
+          <h2>What is TuffSkin® countertop protection?</h2>
+        <p>TuffSkin® is a transparent, professionally installed protective laminate designed for suitable natural stone surfaces. Unlike a penetrating liquid sealer, it creates a physical barrier between the stone and everyday spills, helping prevent acid etching and staining. It is designed to be removed and replaced when its appearance changes through normal use.</p>
 
-        <MovieViewingComponent />
-
-        <div className={styles.visualStack}>
-        {["/images/tuffskin-banner.png", "/images/tuffskin-info.png", "/images/tuffskin-trusted.png"].map((src, idx) => (
-          <motion.div key={idx} {...reveal} transition={{ ...revealTransition, delay: idx * 0.08 }}>
-            <Image src={src} alt={`TuffSkin® installation detail ${idx + 1}`} width={600} height={400} className={styles.detailImage}/>
-          </motion.div>
-        ))}
         </div>
+        <figure>
+          <MovieViewingComponent />
+          <figcaption>See how TuffSkin® is applied to natural stone.</figcaption>
+        </figure>
+      </section>
+      <motion.section className={styles.content} {...reveal}>
+        
+        <h2>Why marble countertops need protection</h2>
+        <p>Acidic foods and drinks can react with marble, leaving dull marks known as etching. Wine, oil and coffee can also stain the stone. A penetrating sealer can reduce absorption, but it won’t stop acid etching. TuffSkin® puts a protective layer between spills and the surface while keeping the stone’s natural character visible.</p>
+        <ul className={styles.benefits}>
+      <li>Helps prevent etching and staining</li><li>Keeps natural veining visible</li>
+      <li>Can reduce the need for restoration</li><li>Professionally removable and replaceable</li>
+    </ul>
+    <div className={styles.split}>
+      <div>
+        <Image className={styles.sample} src="/images/tuffskin/TuffSkin3.jpeg" width={640} height={360} alt="Long stone dining table with dark veining" />
+        <h2>Which surfaces can TuffSkin® protect?</h2>
+        <p>Our primary focus is protecting delicate natural stone, including marble, onyx and travertine. We assess the stone type, finish, condition and intended use before recommending protection. TuffSkin® can be considered for suitable flat stone surfaces throughout residential and commercial spaces.</p>
+        <h3>Residential</h3><p>Kitchen islands, countertops, bathroom vanities, dining tables and bar tops.</p>
+        <h3>Commercial</h3><p>Restaurant tables, hotel vanities, reception desks, feature counters and bar tops.</p>
+        <p>Flat waterfall faces and slab backsplashes can be assessed separately. We don’t wrap curved edges or install this film on floors. Existing damage may need restoration first.</p>
+      </div>
+      <div>
+        <Image className={styles.sample} src="/images/tuffskin/IMG_0413.JPG" width={640} height={360} alt="Close-up of natural veining across a countertop" />
+        <h2>Satin or Gloss – which finish is right for your stone?</h2>
+        <h3>Satin</h3><p>A softer, lower-sheen appearance, especially suited to honed marble and often preferred for everyday use.</p>
+        <h3>Gloss</h3><p>A polished, reflective appearance that may complement polished stone. Surface scratches can be more noticeable on high-gloss finishes.</p>
+        <p>During your consultation, we compare finishes on your actual stone whenever possible so you can choose the appearance that works best for your space.</p>
+        <p>Both finishes may change the sheen of untreated stone and show abrasion over time. Each piece is applied individually, so edges and seams may be visible.</p>
+      </div>
+    </div>
+
       </motion.section>
-
-    <motion.section className={styles.ctaBlock} {...reveal}>
-  <div className={styles.ctaContent}>
-    <div className={styles.iconWrapper}>
-      <MdPhotoLibrary size={85} color="#0042DD" />
-    </div>
-
-    <div className={styles.textWrapper}>
-      <TitleSection
-        title="Project Showcase"
-        subtitle="Explore our recent installations and craftsmanship."
-        align="left"
-      />
-
-      <Link
-        href="/tuffskin-image-gallery"
-        aria-label="Go to Image Gallery"
-        className={styles.ctaButton}
-      >
-        View Our Image Gallery
-      </Link>
-    </div>
-  </div>
-</motion.section>
-
-
-
-
-
-
-    {/* Sticky CTA Button */}
-<motion.div className={styles.scheduleSection} {...reveal}>
-  <a
-    href="https://tintitpro.setmore.com/"
-    className={styles.scheduleButton}
-  >
-    <Image
-      src="/images/schedule.png"
-      alt="Estimator Pro Schedule"
-      width={270}
-      height={100}
-      className={styles.wigglePop}
-    />
-  </a>
-</motion.div>
-
-
-
+      <section id="projects" className={styles.projects}>
+        <h2>Recent TuffSkin® installations in Calgary</h2>
+        <div className={styles.visualStack}>
+          {projects.map(([file,title,alt,caption], i) => (
+            <motion.div key={file} {...reveal} transition={{ ...revealTransition, delay: i * 0.08 }}>
+              <Image className={styles.detailImage} src={"/images/tuffskin/" + file} alt={alt} width={800} height={600} sizes="(max-width: 760px) 94vw, 32vw" />
+              <h3>{title}</h3><p>{caption}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+      <div className={styles.actions}><Link className={styles.button} href="/tuffskin-image-gallery">Explore the full gallery ↗</Link></div>
+      <motion.section className={styles.content} {...reveal}>
+        
+<h2>How our TuffSkin® installation process works</h2>
+        <ol>
+          <li><strong>Tell us about your project.</strong> Share the stone type, photos, approximate dimensions and location.</li>
+          <li><strong>Schedule an in-person consultation.</strong> We inspect the surface, discuss protection needs, review finish samples and take measurements.</li>
+          <li><strong>Receive a custom estimate.</strong> Pricing is based on coverage, material requirements, surface condition and installation complexity.</li>
+          <li><strong>Professional installation and care guidance.</strong> We prepare suitable stone surfaces, install the film and explain how to care for it.</li>
+        </ol>
+        <p>In Calgary, consultations cost $75 + GST, fully credited toward your project if you proceed. Additional travel charges may apply outside Calgary.</p>
+        <Link href="/resources/tuffskin-countertop-protection-cost-calgary">What affects TuffSkin® pricing in Calgary?</Link>
+        <Inquiry booking={booking} />
+      </motion.section>
 
       {/* FAQ Section */}
       <motion.section className={styles.faqSection} {...reveal}>
-        <FrequentlyAskedQuestions
-          title="Customer Support"
-          subtitle="Answers to Common Questions"
-          faqItems={generalFAQ}
-        />
-      </motion.section>
+        <h2>Frequently asked questions about marble protection</h2>
+        {questions.map(([question,answer]) => <details key={question}>
+        <summary>{question}</summary><p>{answer}</p>
+        {question.includes("warranty") && <a href="https://www.tuffskin.com/wp-content/uploads/2026/01/TuffSkin-Care-and-Warranty-2026-1.pdf">TuffSkin® care and warranty (PDF)</a>}
+      </details>)}
 
-      <motion.figure className={styles.infoFeature} {...reveal}>
-        <Image src="/images/tuffskin-info2.png" alt="TuffSkin® product information" width={600} height={400} />
-      </motion.figure>
-
-      <motion.section className={styles.relatedServices} aria-labelledby="related-stone-services" {...reveal}>
-        <h2 id="related-stone-services">Explore More Calgary Protection Services</h2>
-        <p>
-          Protect your home&apos;s glass with our{" "}
-          <Link href="/windowfilm">residential window tinting services</Link>, or explore
-          energy, privacy and security solutions for businesses through our{" "}
-          <Link href="/commercial-films">commercial window film installation</Link>.
-        </p>
-        <p>
-          <Link href="/resources/tuffskin-countertop-protection-cost-calgary" className={styles.galleryTextLink}>
-            See TuffSkin® pricing for Calgary kitchen islands and vanities
-          </Link>
-        </p>
-        <Link href="/tuffskin-image-gallery" className={styles.galleryTextLink}>
-          Browse our Calgary TuffSkin project gallery
-        </Link>
       </motion.section>
-    </main>
+      <motion.section className={styles.relatedServices} {...reveal}>
+        <div><h2>Calgary’s local TuffSkin® installation specialists</h2>
+        <p>Tint It Pro is a Calgary-based architectural window film and surface protection company specializing in protecting natural stone in homes and commercial spaces. We work with homeowners, builders, interior designers and stone fabricators to help clients select protection suited to their surfaces.</p>
+        <p>Planning a project outside Calgary? <a href="tel:+14034701687">Call 403-470-1687</a> to confirm service in your area and any travel charges.</p>
+        <Link href="/#reviews">Read customer reviews</Link>
+      </div>
+      <div><h3>Designers, builders &amp; fabricators</h3>
+        <p><a href="#inquiry">Contact us</a> to discuss TuffSkin® specifications, finish samples and upcoming natural stone projects.</p>
+        <p>For glass protection, explore <Link href="/windowfilm">residential window tinting</Link> or <Link href="/commercial-films">commercial window film</Link>.</p>
+      </div>
+
+      </motion.section>
+      <section className={styles.end}>
+      <h2>Protect your natural stone with confidence</h2>
+      <p>Considering marble protection for your home or commercial project? We can help you determine if TuffSkin® is the right solution for your stone.</p>
+      <div className={styles.actions}><a className={styles.button} href={booking}>Request a TuffSkin® Consultation</a><a href="#inquiry">Send project photos</a></div>
+    </section>
+  </main>
   );
-};
+}
 
 export default TuffSkinPage;

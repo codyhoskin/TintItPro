@@ -1,59 +1,26 @@
-import type { Metadata } from "next";
 import StructuredData from "@/components/StructuredData";
-import {
-  createPageMetadata,
-  createServiceStructuredData,
-} from "@/lib/seo";
+import { createPageMetadata, createServiceStructuredData } from "@/lib/seo";
 
-const description =
-  "Certified TuffSkin installer in Calgary providing natural stone protection film for marble, onyx, travertine and quartz countertops. Protect against etching, staining, moisture and everyday wear.";
+const description = "Protect marble, onyx and natural stone countertops from etching and staining with professionally installed TuffSkin® in Calgary. Request a consultation.";
+const path = "/tuffskin";
+const image = "/images/tuffskin/IMG_2177.JPG";
 
-const keywords = [
-  "TuffSkin Calgary",
-  "TuffSkin installer Calgary",
-  "TuffSkin countertop protection Calgary",
-  "natural stone protection film Calgary",
-  "countertop protection film Calgary",
-  "marble countertop protection Calgary",
-  "onyx countertop protection Calgary",
-  "travertine countertop protection Calgary",
-  "quartz countertop protection Calgary",
-  "natural stone protection Calgary",
-  "marble etch protection Calgary",
-  "stone surface protection film",
-  "countertop film installation Calgary",
-];
+export const metadata = {
+  ...createPageMetadata({
+    title: "Marble Countertop Protection Calgary | TuffSkin®",
+    description, path,
+    image: { path: image, width: 4032, height: 3024, alt: "Veined kitchen island and matching backsplash" },
+  }),
+  keywords: null,
+};
 
-export const metadata: Metadata = createPageMetadata({
-  title: "TuffSkin Stone & Countertop Protection Calgary",
-  description,
-  path: "/tuffskin",
-  keywords,
-  image: {
-    path: "/images/tuffskin-header2.png",
-    width: 2454,
-    height: 794,
-    alt: "TuffSkin natural stone and marble countertop protection",
-  },
-});
-
-export default function TuffSkinLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <>
-      <StructuredData
-        data={createServiceStructuredData({
-          name: "TuffSkin Stone Protection in Calgary",
-          serviceType: "Natural stone surface protection installation",
-          description,
-          path: "/tuffskin",
-          keywords,
-          audience: "Calgary homeowners, hotels, restaurants and property managers",
-          image: "/images/tuffskin-header2.png",
-        })}
-      />
-      {children}
-    </>
-  );
+export default function TuffSkinLayout({ children }: { children: React.ReactNode }) {
+  return <>
+    <StructuredData data={createServiceStructuredData({
+      name: "TuffSkin® Marble & Natural Stone Countertop Protection in Calgary",
+      serviceType: "Natural stone countertop protection film installation",
+      description, path, image,
+    })} />
+    {children}
+  </>;
 }

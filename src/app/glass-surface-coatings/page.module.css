@@ -1,0 +1,11 @@
+.page small { display:block; margin-bottom:20px; text-transform:uppercase; letter-spacing:.14em; font-weight:600; font-size:.78rem; }
+.page a:has(svg) { display:inline-flex; align-items:center; gap:10px; }
+.page a svg { flex-shrink:0; }
+.applications { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:40px auto 28px; text-align:left; }
+.applications > div { padding:clamp(24px,4vw,44px); border-radius:18px; background:var(--wash); }
+.applications svg { color:color-mix(in srgb,#0042dd 65%,var(--foreground)); }
+@media(max-width:700px) {
+  .applications { grid-template-columns:1fr; }
+  .page nav { font-size:.74rem; }
+  .page a:has(svg) { padding-inline:12px; font-size:.94rem; }
+}

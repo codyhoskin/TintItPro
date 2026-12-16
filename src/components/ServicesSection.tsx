@@ -4,6 +4,7 @@ import React, { memo, useMemo } from "react";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { coatingsBooking } from "@/lib/coatings";
 import {
   FaCheck,
   FaChevronRight,
@@ -19,23 +20,24 @@ const serviceCards = [
   {
     id: "glass-protection",
     img: "/images/service01.webp",
-    title: "Glass Protection",
+    title: "Glass & Surface Coatings",
     subtitle: "Cleaner glass. Less effort.",
     category: "Preserve your glass",
-    categoryIcon: <FaShieldAlt />,
+    categoryIcon: <FaShieldAlt aria-hidden="true" />,
     bullets: [
       "Easier to keep spotless",
       "Less maintenance required",
       "Protects against buildup",
       "Resists stains & soap scum",
     ],
-    link: "/tuffskin",
+    link: "/glass-surface-coatings",
+    booking: coatingsBooking,
     overlayColor: "rgba(0, 0, 0, 0.6)",
     badgeColor: "rgba(0, 0, 0, 0.82)",
     contentColor: "#f7b6de",
     benefitsColor: "rgba(0, 0, 0, 0.9)",
     description:
-      "Glass protection services that help keep shower glass and railings cleaner with less effort.",
+      "Reduce water spots, staining and everyday maintenance on glass showers, railings, glass walls and other compatible surfaces.",
     keywords: [
       "glass protection",
       "shower glass",
@@ -49,7 +51,7 @@ const serviceCards = [
     title: "Window Film",
     subtitle: "Less heat. Less glare.",
     category: "Protect your home",
-    categoryIcon: <FaHome />,
+    categoryIcon: <FaHome aria-hidden="true" />,
     bullets: [
       "Reduce heat and glare",
       "Block harmful UV rays",
@@ -77,7 +79,7 @@ const serviceCards = [
     title: "Stone Protection",
     subtitle: "Prevent damage. Preserve beauty.",
     category: "Protect your stone",
-    categoryIcon: <FaBuilding />,
+    categoryIcon: <FaBuilding aria-hidden="true" />,
     bullets: [
       "Stops etching & stains",
       "Protect high-end stone",
@@ -175,7 +177,7 @@ const ServiceCard = memo(
 
               <div className={styles.ctaSection}>
                 <a
-                  href="https://tintitpro.setmore.com/"
+                  href={card.booking ?? "https://tintitpro.setmore.com/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.ctaButton}
@@ -204,7 +206,7 @@ const ServiceCard = memo(
               {card.bullets.map((point, i) => (
                 <li key={i} className={styles.benefitItem} role="listitem">
                   <div className={styles.checkIcon} aria-hidden="true">
-                    <FaCheck style={{ color: "white" }} />
+                    <FaCheck aria-hidden="true" style={{ color: "white" }} />
                   </div>
                   <span className={styles.benefitText}>{point}</span>
                 </li>

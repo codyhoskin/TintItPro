@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const MovieViewingComponent: React.FC = () => {
   const videoId = "UrYT7casVJM";
-  const title = "Tint It Pro Surface Protection Video";
+  const title = "TuffSkin® stone surface protection installation";
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [thumbnailSrc, setThumbnailSrc] = useState(
@@ -16,11 +16,11 @@ const MovieViewingComponent: React.FC = () => {
 
   return (
     <section
-      aria-labelledby="TuffSkin® Surface Protection"
+      aria-label={title}
       style={{
         width: "100%",
         backgroundColor: "var(--background)",
-        padding: "60px 20px",
+        padding: 0,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",

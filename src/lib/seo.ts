@@ -123,6 +123,7 @@ export const businessStructuredData = {
           "Security window film",
           "Decorative window film",
           "Anti-graffiti film",
+          "Glass and surface protective coatings",
       "TuffSkin natural stone surface protection",
       "Natural stone protection film",
       "Countertop protection film",

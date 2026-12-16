@@ -7,7 +7,7 @@ export const faqItems = [
   {
     question: "What services do you offer?",
     answer:
-      "We provide professional SolarGard® window tinting and Tuffskin® natural stone protection in Calgary, including heat-control film, privacy film, decorative film, and anti-graffiti coating.",
+      "We install residential and commercial window film, TuffSkin® for natural stone, and protective coatings for shower glass, railings, partitions and compatible hard surfaces in Calgary.",
   },
   {
     question: "Where are you located?",

@@ -19,14 +19,19 @@ export async function generateMetadata({ params }: ResourcePageProps): Promise<M
   if (!post) return {};
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
+    ...(post.seoTitle && { twitter: {
+      card: "summary_large_image" as const,
+      title: post.seoTitle + " | Tint It Pro",
+      description: post.description,
+    } }),
     description: post.description,
     keywords: post.keywords,
     alternates: {
       canonical: `https://tintitpro.ca/resources/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | Tint It Pro`,
+      title: `${post.seoTitle ?? post.title} | Tint It Pro`,
       description: post.description,
       url: `https://tintitpro.ca/resources/${post.slug}`,
       siteName: "Tint It Pro",
@@ -99,10 +104,11 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
           }).format(new Date(`${post.modifiedTime}T00:00:00Z`))}
         </p>
         <p className={styles.articleIntro}>{post.intro}</p>
+        {post.introDetail && <p className={styles.articleIntro}>{post.introDetail}</p>}
 
         {post.sections.map((section) => (
           <section className={styles.articleSection} key={section.heading}>
-            <h2>{section.heading}</h2>
+            {section.subheading ? <h3>{section.heading}</h3> : <h2>{section.heading}</h2>}
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -113,11 +119,17 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
                 ))}
               </ul>
             )}
+            {section.closing && <p>{section.closing}</p>}
+            {section.action && (
+              <Link className={styles.primaryAction} href={section.action.href}>
+                {section.action.label}
+              </Link>
+            )}
           </section>
         ))}
 
         <section className={styles.faqSection} aria-labelledby="article-faq-heading">
-          <h2 id="article-faq-heading">Common questions</h2>
+          <h2 id="article-faq-heading">Frequently asked questions</h2>
           {post.faqs.map((faq) => (
             <div className={styles.faqItem} key={faq.question}>
               <h3>{faq.question}</h3>
@@ -129,7 +141,8 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
         <div className={styles.articleCta}>
           <p>Want advice for your space?</p>
           <Link href={post.relatedHref}>{post.relatedLabel} →</Link>
-          <Link href="/estimator">Get a preliminary estimate →</Link>
+          {!post.sections.some(section => section.action?.href === "/estimator") &&
+            <Link href="/estimator">Get a preliminary estimate →</Link>}
         </div>
       </article>
     </main>

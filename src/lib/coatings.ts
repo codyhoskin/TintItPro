@@ -1,0 +1,1 @@
+export const coatingsBooking = "https://tintitpro.setmore.com/book?products=2949b099-d8ae-4ab9-aefc-20d987e6503f&staff=8e93b868-8097-400a-815e-d55d1a47ab9c&staffSelected=false&step=additional-products&type=service";

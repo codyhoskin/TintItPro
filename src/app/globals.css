@@ -1,3 +1,19 @@
+.skip-content {
+  position: fixed;
+  inset: 1rem auto auto 1rem;
+  z-index: 100000;
+  padding: 1rem;
+  background: #fff;
+  color: #0042dd;
+  transform: translateY(-160%);
+}
+.skip-content:focus { transform: none; }
+#page-content { scroll-margin-top: 6rem; }
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

@@ -34,7 +34,6 @@ const GoogleReviewsSimple = () => {
         className={styles.reviewLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`View ${reviewCount} Tint It Pro reviews on Google`}
       >
   <div className={styles.reviewsRow}>
     <div className={styles.logoStarsRow}>
@@ -47,7 +46,7 @@ const GoogleReviewsSimple = () => {
       />
       <div className={styles.starsRow}>
         {[...Array(5)].map((_, i) => (
-          <FaStar key={i} color="gold" size={30} />
+          <FaStar aria-hidden="true" key={i} color="gold" size={30} />
         ))}
       </div>
     </div>

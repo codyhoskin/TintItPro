@@ -85,22 +85,22 @@ const WindowFilms: React.FC = () => {
         </div>
         <div className={styles.cardGrid}>
           <motion.div className={styles.card} {...reveal} transition={{ ...revealTransition, delay: 0.02 }}>
-            <FaSun size={40} color="var(--secondary)" className={styles.icon} />
+            <FaSun aria-hidden="true" size={40} color="var(--secondary)" className={styles.icon} />
             <h3>Heat-Control Window Film</h3>
             <p>Reduces solar heat and glare in hot south- and west-facing rooms while maintaining a comfortable view.</p>
           </motion.div>
           <motion.div className={styles.card} {...reveal} transition={{ ...revealTransition, delay: 0.1 }}>
-            <FaEyeSlash size={40} color="var(--secondary)" className={styles.icon} />
+            <FaEyeSlash aria-hidden="true" size={40} color="var(--secondary)" className={styles.icon} />
             <h3>Privacy &amp; Frosted Film</h3>
             <p>Adds daytime privacy or a frosted finish to bathrooms, entry sidelights and street-facing glass.</p>
           </motion.div>
           <motion.div className={styles.card} {...reveal} transition={{ ...revealTransition, delay: 0.18 }}>
-            <FaUserShield size={40} color="var(--secondary)" className={styles.icon} />
+            <FaUserShield aria-hidden="true" size={40} color="var(--secondary)" className={styles.icon} />
             <h3>Safety &amp; Security Film</h3>
             <p>Helps hold shattered glass together after impact for added protection at windows and glass doors.</p>
           </motion.div>
           <motion.div className={styles.card} {...reveal} transition={{ ...revealTransition, delay: 0.26 }}>
-            <FaSun size={40} color="var(--secondary)" className={styles.icon} />
+            <FaSun aria-hidden="true" size={40} color="var(--secondary)" className={styles.icon} />
             <h3>UV &amp; Fade Protection Film</h3>
             <p>Blocks more than 99% of ultraviolet light to help protect floors, furniture, art and fabrics from fading.</p>
           </motion.div>
@@ -261,7 +261,7 @@ const WindowFilms: React.FC = () => {
           Planning a business project? Explore our{" "}
           <a href="/commercial-films">commercial window film installation</a>. To protect
           marble and natural stone surfaces, learn about our{" "}
-          <a href="/tuffskin">TuffSkin countertop protection</a>.
+          <a href="/tuffskin">TuffSkin countertop protection</a>. For shower doors and railings, see our <a href="/glass-surface-coatings">glass and surface coatings</a>.
         </p>
       </motion.section>
 

@@ -209,6 +209,7 @@ const SocialCard: React.FC<SocialCardProps> = () => {
                   }}
                 >
                   <FaCheckCircle
+                    aria-hidden="true"
                     style={{
                       color: "#ffffff",
                       flexShrink: 0,

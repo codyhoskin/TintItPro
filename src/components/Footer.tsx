@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "../styles/Footer.module.css";
 import { MdLocationOn } from "react-icons/md";
 import { motion, easeOut } from "framer-motion";
@@ -22,6 +23,7 @@ const floatUp = {
 };
 
 const Footer = () => {
+  const hasServiceCta = ["/tuffskin", "/glass-surface-coatings"].includes(usePathname());
   const handleWhatsAppClick = () => {
     const phoneNumber = "+4034701687";
     const message = "Hello, I have a question about window tinting services!";
@@ -33,7 +35,7 @@ const Footer = () => {
 
   return (
     <footer style={{ position: "relative", overflow: "hidden" }}>
-      <motion.div
+      {!hasServiceCta && <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: easeOut }}
@@ -145,6 +147,7 @@ const Footer = () => {
                       }}
                     >
                       <FaCheckCircle
+                        aria-hidden="true"
                         style={{
                           color: "var(--footer-accent)",
                           flexShrink: 0,
@@ -200,14 +203,13 @@ const Footer = () => {
                       el.style.boxShadow = "var(--footer-hero-shadow)";
                     }}
                   >
-                    <FaClipboard />
+                    <FaClipboard aria-hidden="true" />
                     Request Consultation
                   </a>
 
                   {/* SECONDARY CTA */}
                   <button
                     onClick={handleWhatsAppClick}
-                    aria-label="Contact us on WhatsApp"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -240,7 +242,7 @@ const Footer = () => {
                       el.style.border = "1px solid var(--footer-stroke)";
                     }}
                   >
-                    <FaWhatsapp style={{ fontSize: "1.08em" }} />
+                    <FaWhatsapp aria-hidden="true" style={{ fontSize: "1.08em" }} />
                     WhatsApp Us
                   </button>
                 </div>
@@ -248,7 +250,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-      </motion.div>
+      </motion.div>}
 
       <VanParallax />
 
@@ -275,7 +277,7 @@ const Footer = () => {
 
         <motion.div className={styles.mapBlock} {...floatUp}>
           <div className={styles.locationRow}>
-            <MdLocationOn className={styles.locationIcon} />
+            <MdLocationOn aria-hidden="true" className={styles.locationIcon} />
             <span className={styles.locationText}>Serving Calgary, AB</span>
           </div>
 
@@ -309,8 +311,10 @@ const Footer = () => {
           <Link href="/">Home</Link>
           <Link href="/windowfilm">Residential Window Tinting Calgary</Link>
           <Link href="/commercial-films">Commercial Window Film</Link>
-          <Link href="/tuffskin">Stone & Glass Protection</Link>
+          <Link href="/tuffskin">TuffSkin® Stone Protection</Link>
+          <Link href="/glass-surface-coatings">Glass &amp; Surface Coatings</Link>
           <Link href="/estimator">Estimator Pro</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/resources">Window Film & Protection Guides</Link>
         </nav>
         <div className={styles.bottomLinks}>

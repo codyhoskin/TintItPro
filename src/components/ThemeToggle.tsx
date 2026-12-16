@@ -47,9 +47,9 @@ const ThemeToggle: React.FC = () => {
 >
   {/* Icon will inherit the color from the span */}
   {currentTheme === "dark" ? (
-    <Sun size={30} style={{ color: "inherit" }} />
+    <Sun aria-hidden="true" size={30} style={{ color: "inherit" }} />
   ) : (
-    <Moon size={30} style={{ color: "inherit" }} />
+    <Moon aria-hidden="true" size={30} style={{ color: "inherit" }} />
   )}
 </span>
 

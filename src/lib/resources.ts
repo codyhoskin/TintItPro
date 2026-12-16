@@ -2,6 +2,9 @@ export type ResourceSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  closing?: string;
+  subheading?: boolean;
+  action?: { label: string; href: string };
 };
 
 export type ResourceFaq = {
@@ -12,6 +15,8 @@ export type ResourceFaq = {
 export type ResourcePost = {
   slug: string;
   title: string;
+  seoTitle?: string;
+  introDetail?: string;
   description: string;
   category: string;
   readTime: string;
@@ -28,42 +33,109 @@ export type ResourcePost = {
 export const resourcePosts: ResourcePost[] = [
   {
     slug: "tuffskin-countertop-protection-cost-calgary",
-    title: "How Much Does TuffSkin® Cost in Calgary?",
-    description: "Estimate TuffSkin countertop protection for a Calgary kitchen island or vanity using Tint It Pro’s $45 per square foot rate and $349 project minimum.",
+    title: "How Much Does TuffSkin® Countertop Protection Cost in Calgary?",
+    seoTitle: "TuffSkin® Cost in Calgary: Pricing & Estimates",
+    description: "Learn what determines the cost of TuffSkin® marble countertop protection in Calgary and how to receive a personalized project estimate.",
     category: "Stone protection",
     readTime: "2 min read",
     publishedTime: "2026-12-15",
     modifiedTime: "2026-12-15",
-    keywords: ["TuffSkin cost Calgary", "marble countertop protection film price"],
-    intro: "Tint It Pro’s online estimator uses $45 CAD per square foot for TuffSkin® countertop protection, with a $349 minimum for the whole project. An 8-foot by 3-foot marble island measures 24 square feet, so the preliminary estimate is $1,080.",
+    keywords: [
+      "TuffSkin cost Calgary",
+      "marble countertop protection film price"
+    ],
+    intro: "TuffSkin® is a premium surface protection solution designed to protect marble, onyx and other suitable natural stone surfaces against etching and staining.",
+    introDetail: "Because every natural stone installation is unique, pricing is determined on a project-by-project basis rather than using a standardized installation rate.",
     sections: [
       {
-        heading: "What if I only want to protect a vanity?",
+        heading: "What determines the cost of TuffSkin® installation?",
         paragraphs: [
-          "A 36-by-24-inch vanity measures 6 square feet. At $45 per square foot, that comes to $270, so the $349 minimum applies if the vanity is the entire project.",
-          "If you include that vanity with the island above, the combined area is 30 square feet. The estimate is $1,350, not $1,429, because the minimum applies once to the project.",
+          "Several factors are considered when preparing a customized estimate:"
         ],
+        bullets: [
+          "Total surface area requiring protection.",
+          "Dimensions and layout of the countertops.",
+          "Material requirements and film wastage.",
+          "Stone type, finish and existing surface condition.",
+          "Sink and cooktop cutouts, waterfalls and backsplashes.",
+          "Surface preparation and installation complexity.",
+          "Selected TuffSkin® finish.",
+          "Project location."
+        ],
+        closing: "A straightforward marble dining table, for example, may have significantly different installation requirements from a custom kitchen featuring multiple countertops, oversized islands and waterfall edges."
       },
       {
-        heading: "How to measure an L-shaped kitchen counter",
+        heading: "Is TuffSkin® worth the investment?",
         paragraphs: [
-          "Picture a line across the counter where the two runs meet. Measure one run all the way into the corner, then start the second at that line so you count the corner only once.",
-          "In Estimator Pro, choose Counters and enter each rectangle in inches on its own card. Use quantity for identical pieces. For example, two 60-by-24-inch runs total 20 square feet, or $900 before any equipment charges.",
-        ],
+          "Natural stone surfaces such as marble and onyx are particularly susceptible to acid etching and staining, even when treated with traditional liquid sealers.",
+          "TuffSkin® helps protect your investment while reducing the need for ongoing stone restoration and refinishing. It allows homeowners to enjoy the beauty of natural stone with fewer everyday maintenance concerns.",
+          "Its removable and replaceable design also allows the protective film to be renewed when cosmetic wear becomes noticeable over time."
+        ]
       },
+      {
+        heading: "How can I get a preliminary estimate?",
+        paragraphs: [
+          "We offer two convenient ways to explore the approximate investment before scheduling an in-person consultation."
+        ]
+      },
+      {
+        heading: "Option 1 - Use our online estimator",
+        subheading: true,
+        paragraphs: [
+          "Enter the approximate dimensions of your surfaces into our online estimator to receive an initial budget indication."
+        ],
+        action: {
+          label: "Get an Instant Estimate",
+          href: "/estimator"
+        }
+      },
+      {
+        heading: "Option 2 - Send us your project details",
+        subheading: true,
+        paragraphs: [
+          "For a more personalized preliminary estimate, please provide:"
+        ],
+        bullets: [
+          "Type of stone, if known.",
+          "Photos of the surfaces.",
+          "Approximate measurements.",
+          "Areas you would like protected.",
+          "Project location."
+        ],
+        closing: "Our team can review your project and provide a preliminary estimate based on the information provided.",
+        action: {
+          label: "Send Us Your Project Details",
+          href: "https://wa.me/14034701687?text=Hi%20Tint%20It%20Pro!%20I%E2%80%99d%20like%20a%20preliminary%20TuffSkin%C2%AE%20estimate.%0AStone%20type%20(if%20known)%3A%0AApproximate%20measurements%3A%0AAreas%20to%20protect%3A%0AProject%20location%3A%0AI%E2%80%99ll%20attach%20photos%20of%20the%20surfaces."
+        }
+      },
+      {
+        heading: "Schedule a professional consultation",
+        paragraphs: [
+          "During your in-person consultation, we assess the condition of your stone, take precise measurements, demonstrate available finishes and discuss the most suitable protection solution for your project.",
+          "This allows us to prepare a detailed, customized estimate based on your specific requirements."
+        ],
+        action: {
+          label: "Request a Consultation",
+          href: "https://tintitpro.setmore.com/book?products=36313560-64bb-4834-b488-5387d1cbc551&staff=8e93b868-8097-400a-815e-d55d1a47ab9c&staffSelected=false&step=additional-products&type=service"
+        }
+      }
     ],
     faqs: [
       {
-        question: "Should I subtract the sink opening?",
-        answer: "For a preliminary estimate, use the full rectangle and flag the sink when you request a quote. The calculator does not model cutouts or curved edges.",
+        question: "Is the online estimate a final quote?",
+        answer: "No. Our online estimator provides a preliminary budget indication. Final pricing is determined after reviewing the project requirements and installation conditions."
       },
       {
-        question: "Is the online estimate a final quote?",
-        answer: "No. The online estimate is preliminary. An on-site consultation costs $75 plus GST and is fully credited toward your project if you proceed.",
+        question: "Should I subtract the sink or cooktop openings when measuring?",
+        answer: "No. Please provide the full dimensions of each countertop section. Material requirements are determined by the overall layout, including cutouts."
       },
+      {
+        question: "Can I protect existing marble countertops?",
+        answer: "Yes, provided the stone is suitable for installation. Existing etching, staining or surface damage may require professional restoration before protection is applied."
+      }
     ],
     relatedHref: "/tuffskin",
-    relatedLabel: "Explore TuffSkin® countertop protection",
+    relatedLabel: "TuffSkin® natural stone protection in Calgary"
   },
   {
     slug: "residential-window-tinting-cost-calgary",

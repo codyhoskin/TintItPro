@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { resourcePosts } from "@/lib/resources";
+import { blogPosts } from "@/lib/blog";
 
 const SITE_URL = "https://tintitpro.ca";
 
@@ -7,6 +8,7 @@ const serviceUrls = [
   "/",
   "/commercial-films",
   "/estimator",
+  "/glass-surface-coatings",
   "/image-gallery",
   "/resources",
   "/tuffskin",
@@ -17,6 +19,7 @@ const serviceUrls = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const services: MetadataRoute.Sitemap = serviceUrls.map((path) => ({
     url: `${SITE_URL}${path}`,
+    ...(path === "/tuffskin" && { lastModified: "2026-12-15" }),
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : 0.7,
   }));
@@ -28,5 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...services, ...resources];
+  const blog = blogPosts.map(post => ({
+    url: SITE_URL + "/blog/" + post.slug,
+    lastModified: post.updated ?? post.published,
+  }));
+  if (blog.length) services.push({ url: SITE_URL + "/blog" });
+  return [...services, ...resources, ...blog];
 }

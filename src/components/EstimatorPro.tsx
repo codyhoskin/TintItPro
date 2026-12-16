@@ -232,7 +232,7 @@ const EstimatorPro: React.FC = () => {
                 aria-current={isActive ? "step" : undefined}
               >
                 <span className={styles.stepNumber}>
-                  {isComplete && !isActive ? <FaCheck /> : <StepIcon />}
+                  {isComplete && !isActive ? <FaCheck aria-hidden="true" /> : <StepIcon aria-hidden="true" />}
                 </span>
                 <strong>{step.label}</strong>
               </button>
@@ -279,10 +279,10 @@ const EstimatorPro: React.FC = () => {
 
                     <div className={styles.addSurfaceRow}>
                       <button type="button" onClick={() => addSurfaceGroup("Window")}>
-                        <FaPlus /> Windows
+                        <FaPlus aria-hidden="true" /> Windows
                       </button>
                       <button type="button" onClick={() => addSurfaceGroup("Countertop")}>
-                        <FaPlus /> Counters
+                        <FaPlus aria-hidden="true" /> Counters
                       </button>
                       <span>
                         <strong>{totalSurfaces}</strong> total
@@ -300,7 +300,7 @@ const EstimatorPro: React.FC = () => {
                     </div>
 
                     <fieldset className={styles.equipmentFieldset}>
-                      <legend><FaTools /> Access</legend>
+                      <legend><FaTools aria-hidden="true" /> Access</legend>
                       <div className={styles.equipmentGrid}>
                         {equipmentOptions.map((equipment) => {
                           const isSelected = selectedEquipment.type === equipment.type;
@@ -319,7 +319,7 @@ const EstimatorPro: React.FC = () => {
                                 onChange={() => setSelectedEquipment(equipment)}
                               />
                               <span className={styles.equipmentCheck}>
-                                {isSelected && <FaCheck />}
+                                {isSelected && <FaCheck aria-hidden="true" />}
                               </span>
                               <strong>{equipment.type}</strong>
                               <b>{equipment.price ? `+${formatCurrency(equipment.price)}` : "Included"}</b>
@@ -357,7 +357,7 @@ const EstimatorPro: React.FC = () => {
             <div className={styles.stageActions}>
               {activeStep > 0 ? (
                 <button type="button" className={styles.secondaryButton} onClick={goToPreviousStep}>
-                  <FaChevronLeft /> Back
+                  <FaChevronLeft aria-hidden="true" /> Back
                 </button>
               ) : (
                 <span />
@@ -365,15 +365,14 @@ const EstimatorPro: React.FC = () => {
 
               {activeStep < steps.length - 1 ? (
                 <button type="button" className={styles.primaryButton} onClick={goToNextStep}>
-                  Continue <FaChevronRight />
+                  Continue <FaChevronRight aria-hidden="true" />
                 </button>
               ) : (
                 <a
                   href="https://tintitpro.setmore.com/"
                   className={styles.primaryButton}
-                  aria-label="Request a consultation for this estimate"
                 >
-                  Book consult <FaClipboardCheck />
+                  Book consult <FaClipboardCheck aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -382,7 +381,7 @@ const EstimatorPro: React.FC = () => {
           <aside className={styles.estimatePanel} aria-live="polite">
             <div className={styles.estimatePanelTop}>
               <span>Estimate</span>
-              <FaRulerCombined />
+              <FaRulerCombined aria-hidden="true" />
             </div>
             <strong className={styles.estimateTotal}>{formatCurrency(estimatedCost)}</strong>
             <p>CAD · preliminary</p>
@@ -409,7 +408,7 @@ const EstimatorPro: React.FC = () => {
             </dl>
 
             <div className={styles.estimateNote}>
-              <FaTools />
+              <FaTools aria-hidden="true" />
               <p>Final pricing is confirmed after consultation.</p>
             </div>
           </aside>
@@ -439,7 +438,7 @@ const SurfaceSetupCard = ({
   <article className={styles.surfaceSetupCard}>
     <header className={styles.surfaceSetupHeader}>
       <span className={styles.quantityIcon}>
-        {item.surface === "Window" ? <FaRegWindowMaximize /> : <FaThLarge />}
+        {item.surface === "Window" ? <FaRegWindowMaximize aria-hidden="true" /> : <FaThLarge aria-hidden="true" />}
       </span>
       <div>
         <strong>{item.surface === "Window" ? "Windows" : "Counters"}</strong>
@@ -449,7 +448,7 @@ const SurfaceSetupCard = ({
         </small>
       </div>
       <button type="button" onClick={onRemove} aria-label={`Remove ${item.surface} card`}>
-        <FaTrashAlt />
+        <FaTrashAlt aria-hidden="true" />
       </button>
     </header>
 
@@ -484,14 +483,14 @@ const SurfaceSetupCard = ({
     <div className={styles.measurementGrid}>
       <MeasurementInput
         id={`length-${index}`}
-        icon={<FaArrowsAltH />}
+        icon={<FaArrowsAltH aria-hidden="true" />}
         label="Width"
         value={item.length}
         onChange={(value) => onMeasurementChange("length", value)}
       />
       <MeasurementInput
         id={`width-${index}`}
-        icon={<FaArrowsAltV />}
+        icon={<FaArrowsAltV aria-hidden="true" />}
         label="Height"
         value={item.width}
         onChange={(value) => onMeasurementChange("width", value)}
@@ -499,7 +498,7 @@ const SurfaceSetupCard = ({
     </div>
 
     <label className={styles.filmPicker}>
-      <FaFilm />
+      <FaFilm aria-hidden="true" />
       <span>
         <small>Film type</small>
         <select value={item.film.type} onChange={(event) => onFilmChange(event.target.value)}>

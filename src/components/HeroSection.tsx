@@ -116,7 +116,6 @@ const Hero = () => {
           >
             <Link
               href="/#estimator"
-              aria-label="Get your quote today"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -162,14 +161,14 @@ const Hero = () => {
                 <span style={{ fontSize: "inherit", fontWeight: "inherit" }}>
                   NEW
                 </span>
-                <GiPartyPopper size={18} />
+                <GiPartyPopper aria-hidden="true" size={18} />
               </span>
 
               <span style={{ whiteSpace: "nowrap" }}>
                 Get an Instant Estimate!
               </span>
-              <FaCalculator style={{ marginRight: "8px" }} />
-              <FaChevronRight size={14} />
+              <FaCalculator aria-hidden="true" style={{ marginRight: "8px" }} />
+              <FaChevronRight aria-hidden="true" size={14} />
             </Link>
 
             <WhatsAppButton />
@@ -290,7 +289,7 @@ const Hero = () => {
                     WebkitBackdropFilter: "blur(10px)",
                   }}
                 >
-                  <MdLocationOn size={18} />
+                  <MdLocationOn aria-hidden="true" size={18} />
                   Calgary, AB
                 </div>
               </div>
@@ -311,22 +310,22 @@ const Hero = () => {
               }}
             >
               <span style={benefitPillStyle}>
-                <FaCheckCircle size={14} style={checkIconStyle} />
+                <FaCheckCircle aria-hidden="true" size={14} style={checkIconStyle} />
                 Reduce heat & glare
               </span>
 
               <span style={benefitPillStyle}>
-                <FaCheckCircle size={14} style={checkIconStyle} />
+                <FaCheckCircle aria-hidden="true" size={14} style={checkIconStyle} />
                 Protect interiors from fading
               </span>
 
               <span style={benefitPillStyle}>
-                <FaCheckCircle size={14} style={checkIconStyle} />
+                <FaCheckCircle aria-hidden="true" size={14} style={checkIconStyle} />
                 Reduce water spots & buildup
               </span>
 
               <span style={benefitPillStyle}>
-                <FaCheckCircle size={14} style={checkIconStyle} />
+                <FaCheckCircle aria-hidden="true" size={14} style={checkIconStyle} />
                 Prevent etching & stains on natural stone
               </span>
             </div>
@@ -341,7 +340,7 @@ const Hero = () => {
               aria-label="Request a Consultation"
               ref={buttonRef}
             >
-              <FaClipboard size={20} style={{ marginRight: "8px" }} />
+              <FaClipboard aria-hidden="true" size={20} style={{ marginRight: "8px" }} />
               Request a Consultation
             </a>
 
