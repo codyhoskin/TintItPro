@@ -171,6 +171,7 @@ const CommercialWindowTinting: React.FC = () => {
       </section>
 
       <section className={styles.relatedServices} aria-labelledby="related-commercial-services">
+        <a href="/estimator">Estimate your commercial window film cost</a>
         <h2 id="related-commercial-services">Related Calgary Protection Services</h2>
         <p>
           For houses and condominiums, explore our{" "}

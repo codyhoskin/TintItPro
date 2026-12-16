@@ -34,7 +34,7 @@
   text-transform: uppercase;
 }
 
-.estimatorHeader h2 {
+.estimatorHeader :is(h1,h2) {
   margin: 0;
   color: var(--foreground);
   font-size: clamp(2.5rem, 5vw, 4.2rem);
@@ -970,7 +970,7 @@
     display: none;
   }
 
-  .estimatorHeader h2 {
+  .estimatorHeader :is(h1,h2) {
     font-size: clamp(1.55rem, 8vw, 2.15rem);
     letter-spacing: -0.045em;
   }
@@ -1245,4 +1245,27 @@
   .secondaryButton {
     transition: none;
   }
+}
+
+.measurementHeader { flex-wrap:wrap; gap:4px; }
+.measurementHeader label { font-size:.8rem; }
+.dimension { width:76px; padding:5px; border:1px solid var(--text-muted); color:var(--foreground); background:var(--background); border-radius:6px; font-size:16px; }
+.guidance { margin:10px 0; font-size:.8rem; line-height:1.45; color:var(--text-muted); }
+.guidance a, .stageContent a, .equipmentFieldset a { color:inherit; text-decoration:underline; }
+.primaryButton:disabled { opacity:.55; cursor:not-allowed; }
+.stageActions { flex-wrap:wrap; gap:8px; }
+.equipmentCard:focus-within { outline:2px solid var(--secondary); }
+.breakdown { margin:0 0 10px; width:100%; font-size:.9rem; }
+.breakdown div { display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.breakdown dd { margin:0; font-variant-numeric:tabular-nums; }
+.estimatePanel .estimateTotal { font-size:clamp(1.7rem,3vw,2.4rem); overflow-wrap:anywhere; margin:6px 0; }
+.estimatePanel { min-width:0; }
+.estimatePanel .estimatePanelTop {display:flex;}
+@media(max-width:960px) {
+ .estimatePanel { display:flex; flex-direction:column; align-items:stretch; gap:3px; }
+ .estimatePanel .estimatePanelTop { margin-bottom:4px; }
+ .breakdown { margin:0; }
+ .estimatorHeader .headerSubtitle { display:block; font-size:.8rem; }
+ .estimatorHeader { flex-wrap:wrap; gap:10px; }
+ .addSurfaceRow { flex-wrap:wrap; }
 }

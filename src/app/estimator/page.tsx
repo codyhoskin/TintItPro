@@ -6,8 +6,8 @@ import { SITE_URL } from "@/lib/seo";
 import styles from "./page.module.css";
 
 const url = new URL("/estimator", SITE_URL).href;
-const title = "Calgary Window Tinting & TuffSkin Cost Calculator";
-const description = "Estimate window film costs for Calgary homes and businesses or TuffSkin® protection for stone countertops. Enter dimensions in inches for a preliminary price in CAD.";
+const title = "Window Film & TuffSkin Cost Estimator Calgary";
+const description = "Estimate the cost of architectural window film or TuffSkin natural stone protection in Calgary. Enter your measurements for a preliminary project budget.";
 
 export const metadata: Metadata = {
   title,
@@ -34,17 +34,17 @@ export default function EstimatorPage() {
         <Link href={SITE_URL} className={styles.home}>
           <span aria-hidden="true">←</span> Back to Tint It Pro
         </Link>
-        <h1>Calgary window tinting &amp; TuffSkin® cost calculator</h1>
-        <p>Enter your window or countertop measurements in inches for a preliminary estimate in Canadian dollars.</p>
       </div>
-      <EstimatorPro />
+      <EstimatorPro standalone />
       <section className={styles.copy}>
-        <h2>What should I measure?</h2>
-        <p>For windows, measure the visible glass inside the frame. Group identical panes together and add a card for each different size or film. For stone countertops, measure each rectangular section separately and count shared corners only once.</p>
-        <h2>How is the price calculated?</h2>
-        <p>Estimator Pro multiplies each surface’s area by the film rate and quantity, then adds any selected equipment. A $349 minimum applies to the entire project. For examples, see our guides to <Link href="/resources/residential-window-tinting-cost-calgary">home window tinting costs</Link> and <Link href="/resources/tuffskin-countertop-protection-cost-calgary">TuffSkin countertop pricing</Link>.</p>
-        <h2>Is this a final quote?</h2>
-        <p>No. An on-site consultation lets us confirm measurements, surface suitability and access. It costs $75 plus GST, fully credited toward your project if you proceed.</p>
+        <h2>What affects window film and TuffSkin pricing in Calgary?</h2>
+        <p>Every project is different. Window film pricing depends on the glass type, film selection, measurements and access requirements. TuffSkin protection depends on the stone surface, dimensions, material requirements and installation complexity. Estimator Pro provides a preliminary budget; we confirm your options and final pricing through a project review or consultation.</p>
+        <h2>Frequently asked questions</h2>
+        <details><summary>How much does window film cost in Calgary?</summary><p>Pricing depends on your window sizes, film type and installation access. Use Estimator Pro to calculate a preliminary budget for your project.</p></details>
+        <details><summary>How much does TuffSkin countertop protection cost?</summary><p>Costs depend on the stone surfaces, dimensions, material usage and installation details. Enter your measurements for an approximate project total.</p></details>
+        <details><summary>Is my online estimate a final quote?</summary><p>No. We confirm the measurements, product suitability and site conditions before providing final pricing.</p></details>
+        <details><summary>Can I get a rough estimate before a consultation?</summary><p>Yes. Send photos, approximate measurements and a description of your project so we can review the scope.</p></details>
+        <p>Explore <Link href="/windowfilm">residential window film</Link>, <Link href="/commercial-films">commercial film</Link> or <Link href="/tuffskin">TuffSkin® stone protection</Link>.</p>
       </section>
     </main>
   );

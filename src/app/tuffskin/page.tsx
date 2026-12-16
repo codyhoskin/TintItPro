@@ -121,6 +121,7 @@ const TuffSkinPage: React.FC = () => {
         </ol>
         <p>In Calgary, consultations cost $75 + GST, fully credited toward your project if you proceed. Additional travel charges may apply outside Calgary.</p>
         <Link href="/resources/tuffskin-countertop-protection-cost-calgary">What affects TuffSkin® pricing in Calgary?</Link>
+        <p><Link href="/estimator">Estimate your stone protection project</Link></p>
         <Inquiry booking={booking} />
       </motion.section>
 

@@ -256,6 +256,7 @@ const WindowFilms: React.FC = () => {
 
 
       <motion.section className={styles.relatedServices} aria-labelledby="related-residential-services" {...reveal}>
+        <a href="/estimator">Estimate your residential window film cost</a>
         <h2 id="related-residential-services">More Protection Services in Calgary</h2>
         <p>
           Planning a business project? Explore our{" "}

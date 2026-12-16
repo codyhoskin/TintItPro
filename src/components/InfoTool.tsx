@@ -8,22 +8,22 @@ const estimatorSteps = [
   {
     title: "Add your surfaces",
     description:
-      "Choose Windows or Counters. Add a new card when the size or film changes.",
+      "Select windows or stone surfaces. Add a separate card for each different size or product.",
   },
   {
-    title: "Complete each card",
+    title: "Enter measurements",
     description:
-      "Set the quantity, drag the width and height sliders, then choose a film.",
+      "Enter approximate dimensions in inches, quantity and preferred film type.",
   },
   {
     title: "Confirm access",
     description:
-      "In Review, tell us whether a ladder, scaffold, or lift is required.",
+      "For window film projects, select any access equipment you think may be needed. Our team will confirm suitability.",
   },
   {
     title: "Review your estimate",
     description:
-      "Check the preliminary price, then book a consultation for final pricing.",
+      "Review your preliminary estimate, send us your project details or request a consultation.",
   },
 ];
 
@@ -33,6 +33,8 @@ const InfoTooltip: React.FC = () => {
 
   useEffect(() => {
     if (!showInfo) return;
+    const trigger = infoWrapperRef.current?.querySelector("button");
+    infoWrapperRef.current?.querySelector<HTMLButtonElement>('[role="dialog"] button')?.focus({preventScroll:true});
 
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (
@@ -44,7 +46,7 @@ const InfoTooltip: React.FC = () => {
     };
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setShowInfo(false);
+      if (event.key === "Escape") { setShowInfo(false); trigger?.focus(); }
     };
 
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -57,7 +59,7 @@ const InfoTooltip: React.FC = () => {
   }, [showInfo]);
 
   return (
-    <div className={styles.infoWrapper} ref={infoWrapperRef}>
+    <div className={styles.infoWrapper} ref={infoWrapperRef} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setShowInfo(false); }}>
       <button
         type="button"
         className={styles.infoButton}
@@ -84,7 +86,7 @@ const InfoTooltip: React.FC = () => {
           <button
             type="button"
             className={styles.closeButton}
-            onClick={() => setShowInfo(false)}
+            onClick={() => { setShowInfo(false); infoWrapperRef.current?.querySelector("button")?.focus(); }}
             aria-label="Close estimator guide"
           >
             <FaTimes aria-hidden="true" />
@@ -106,11 +108,11 @@ const InfoTooltip: React.FC = () => {
 
         <div className={styles.infoNote}>
           <strong>Triple-pane glass</strong>
-          <p>Exterior film only. We’ll confirm compatibility.</p>
+          <p>Exterior film options only, subject to compatibility.</p>
         </div>
 
         <p className={styles.disclaimer}>
-          Preliminary only. On-site consultations are $75 + GST and credited if you proceed.
+          On-site consultations: $75 + GST, credited toward your project if you proceed.
         </p>
       </div>
     </div>

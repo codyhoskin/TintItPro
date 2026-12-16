@@ -61,3 +61,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.copy details { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+.copy summary { cursor: pointer; font-weight: 600; }

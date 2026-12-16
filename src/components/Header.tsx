@@ -57,7 +57,7 @@ const Header: React.FC = () => {
             </div>
           )}
         </div>
-        <Link href="/#estimator">Get a Quote</Link>
+        <Link href="/estimator">Get a Quote</Link>
         <Link href="/#reviews">Reviews</Link>
         <Link href="/#faq">FAQ</Link>
       </nav>
@@ -142,7 +142,7 @@ const Header: React.FC = () => {
         }}
       >
   <Link
-    href="/#estimator"
+    href="/estimator"
     className={styles.ctaButton1}
     style={{
       display: "inline-flex",

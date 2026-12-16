@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import InfoTooltip from "./InfoTool";
 import {
@@ -21,47 +21,21 @@ import {
 } from "react-icons/fa";
 import styles from "../styles/EstimatorPro.module.css";
 
-const filmTypes = [
-  { type: "None", pricePerSqFt: 0 },
-  { type: "Interior", pricePerSqFt: 12 },
-  { type: "Interior Premium", pricePerSqFt: 14 },
-  { type: "Exterior", pricePerSqFt: 20 },
-  { type: "Exterior Premium", pricePerSqFt: 23 },
-  { type: "Decorative", pricePerSqFt: 12 },
-  { type: "TuffSkin®", pricePerSqFt: 45 },
-];
+import { accessOptions, films, issue, stoneFilm, type Estimate, type SurfaceData } from "@/lib/estimate-input";
 
-const equipmentOptions = [
-  { type: "None", price: 0, detail: "Standard ground-level access" },
-  { type: "Ladder", price: 150, detail: "For elevated residential access" },
-  { type: "Scaffold", price: 450, detail: "For larger or extended-height areas" },
-  { type: "Lift", price: 1000, detail: "For high or restricted-access projects" },
-];
+const equipmentOptions = accessOptions.map(type => ({ type }));
+function track(action: string) {
+  (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "estimator_" + action);
+}
 
 const steps = [
   { label: "Project", icon: FaLayerGroup },
   { label: "Review", icon: FaClipboardCheck },
 ];
 
-type SurfaceType = "Window" | "Countertop";
-
-interface SurfaceData {
-  surface: SurfaceType;
-  quantity: number;
-  length: number | "";
-  width: number | "";
-  film: { type: string; pricePerSqFt: number };
-}
-
+type SurfaceType = SurfaceData["surface"];
 const createSurface = (surface: SurfaceType): SurfaceData => ({
-  surface,
-  quantity: 1,
-  length: "",
-  width: "",
-  film:
-    surface === "Countertop"
-      ? filmTypes.find((film) => film.type === "TuffSkin®") ?? filmTypes[0]
-      : filmTypes[0],
+  surface, quantity: "1", length: "", width: "", film: surface === "Stone" ? stoneFilm : "",
 });
 
 const formatCurrency = (value: number) =>
@@ -71,7 +45,8 @@ const formatCurrency = (value: number) =>
     minimumFractionDigits: 2,
   }).format(value);
 
-const EstimatorPro: React.FC = () => {
+const EstimatorPro = ({ standalone = false }: { standalone?: boolean }) => {
+  const Heading = standalone ? "h1" : "h2";
   const [activeStep, setActiveStep] = useState(0);
   const [furthestStep, setFurthestStep] = useState(0);
   const [surfaceData, setSurfaceData] = useState<SurfaceData[]>([
@@ -80,124 +55,64 @@ const EstimatorPro: React.FC = () => {
   const [selectedEquipment, setSelectedEquipment] = useState(
     equipmentOptions[0]
   );
-  const [validationMessage, setValidationMessage] = useState("");
+  const [result, setResult] = useState<{key: string; price?: Estimate}>();
+  const [retry, setRetry] = useState(0);
+  const started = React.useRef(false);
+  const windows = surfaceData.some(item => item.surface === "Window");
+  const stone = surfaceData.some(item => item.surface === "Stone");
+  const totalSurfaces = surfaceData.reduce((total, item) => total + Number(item.quantity), 0);
+  const validationMessage = issue(surfaceData);
+  const key = validationMessage ? "" : JSON.stringify({cards: surfaceData, access: selectedEquipment.type});
+  const price = result?.key === key ? result?.price : undefined;
+  const failed = result?.key === key && !price;
 
-  const totalSurfaces = surfaceData.reduce((total, item) => total + item.quantity, 0);
+  React.useEffect(() => {
+    if (!key) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch("/api/estimate", {
+          method: "POST", headers: {"Content-Type": "application/json"}, body: key, signal: controller.signal,
+        });
+        if (!response.ok) throw new Error();
+        const price: Estimate = await response.json();
+        if (!controller.signal.aborted) setResult({key, price});
+      } catch {
+        if (!controller.signal.aborted) setResult({key});
+      }
+    }, 150);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [key, retry]);
 
+  function change(cards: SurfaceData[]) {
+    if (!started.current) { track("start"); started.current = true; }
+    if (!cards.some(card => card.surface === "Window")) setSelectedEquipment(equipmentOptions[0]);
+    setSurfaceData(cards);
+  }
+  function updateSurface(index: number, field: keyof Omit<SurfaceData,"surface">, value: string) {
+    change(surfaceData.map((card,i) => i === index ? {...card, [field]: value} : card));
+  }
   const addSurfaceGroup = (surface: SurfaceType) => {
-    if (totalSurfaces >= 20) {
-      setValidationMessage("Please limit this preliminary estimate to 20 surfaces.");
-      return;
-    }
-
-    setValidationMessage("");
-    setSurfaceData((current) => [...current, createSurface(surface)]);
+    if (surfaceData.length < 20) change([...surfaceData, createSurface(surface)]);
   };
-
-  const removeSurfaceGroup = (index: number) => {
-    setSurfaceData((current) => current.filter((_, itemIndex) => itemIndex !== index));
-    setValidationMessage("");
-  };
-
-  const updateSurfaceQuantity = (index: number, value: number) => {
-    const currentQuantity = surfaceData[index]?.quantity ?? 0;
-    const maxForGroup = Math.max(1, 20 - (totalSurfaces - currentQuantity));
-    const nextQuantity = Math.max(1, Math.min(maxForGroup, Math.floor(value || 1)));
-
-    if (value > maxForGroup) {
-      setValidationMessage("Please limit this preliminary estimate to 20 surfaces.");
-    } else {
-      setValidationMessage("");
-    }
-
-    setSurfaceData((current) =>
-      current.map((item, itemIndex) =>
-        itemIndex === index ? { ...item, quantity: nextQuantity } : item
-      )
-    );
-  };
-
-  const updateSurface = (
-    index: number,
-    field: "length" | "width" | "film",
-    value: string
-  ) => {
-    setSurfaceData((current) =>
-      current.map((item, itemIndex) => {
-        if (itemIndex !== index) return item;
-
-        if (field === "film") {
-          return {
-            ...item,
-            film: filmTypes.find((film) => film.type === value) ?? filmTypes[0],
-          };
-        }
-
-        const numericValue = value === "" ? "" : Number(value);
-        return { ...item, [field]: numericValue };
-      })
-    );
-    setValidationMessage("");
-  };
-
-  const estimatedCost = useMemo(() => {
-    const surfaceCost = surfaceData.reduce((total, item) => {
-      const length = item.length === "" ? 0 : item.length;
-      const width = item.width === "" ? 0 : item.width;
-      const areaSqFt = (length * width) / 144;
-      return total + areaSqFt * item.film.pricePerSqFt * item.quantity;
-    }, 0);
-
-    return Math.max(349, surfaceCost + selectedEquipment.price);
-  }, [surfaceData, selectedEquipment]);
-
-  const validateCurrentStep = () => {
-    if (activeStep === 0 && (surfaceData.length === 0 || totalSurfaces === 0)) {
-      setValidationMessage("Add at least one window or countertop to continue.");
-      return false;
-    }
-
-    const missingMeasurement = surfaceData.findIndex(
-      (item) =>
-        item.length === "" ||
-        item.width === "" ||
-        item.length <= 0 ||
-        item.width <= 0
-    );
-
-    if (activeStep === 0 && missingMeasurement !== -1) {
-      setValidationMessage("Set width and height for every size card.");
-      return false;
-    }
-
-    const missingFilm = surfaceData.findIndex((item) => item.film.type === "None");
-
-    if (activeStep === 0 && missingFilm !== -1) {
-      setValidationMessage("Choose a film for every size card.");
-      return false;
-    }
-
-    setValidationMessage("");
-    return true;
-  };
-
+  const removeSurfaceGroup = (index: number) => change(surfaceData.filter((_,i) => i !== index));
   const goToNextStep = () => {
-    if (!validateCurrentStep()) return;
-    const nextStep = Math.min(activeStep + 1, steps.length - 1);
-    setActiveStep(nextStep);
-    setFurthestStep((current) => Math.max(current, nextStep));
+    if (!price) return;
+    if (!furthestStep) track("complete");
+    setFurthestStep(1);
+    setActiveStep(1);
   };
-
-  const goToPreviousStep = () => {
-    setValidationMessage("");
-    setActiveStep((current) => Math.max(0, current - 1));
-  };
-
-  const goToCompletedStep = (index: number) => {
-    if (index > furthestStep) return;
-    setValidationMessage("");
-    setActiveStep(index);
-  };
+  const details = [
+    "I'd like an estimate in Calgary or the surrounding area.",
+    ...surfaceData.map(c => c.quantity + " × " + c.surface + ": " + c.width + " × " + c.length + " in, " + c.film),
+    ...(windows ? ["Access: " + selectedEquipment.type] : []),
+    "Location:", "Surface material:", "Project goals:", "I’ll attach photos.",
+  ].join("\n");
+  const send = "https://wa.me/14034701687?text=" + encodeURIComponent(details);
+  const product = windows ? "4c7126e2-814f-423e-bd00-a383b1be9c72" : "36313560-64bb-4834-b488-5387d1cbc551";
+  const booking = windows && stone
+    ? "https://wa.me/14034701687?text=" + encodeURIComponent("Please arrange a joint consultation.\n" + details)
+    : "https://tintitpro.setmore.com/book?products=" + product + "&staff=8e93b868-8097-400a-815e-d55d1a47ab9c&staffSelected=false&step=additional-products&type=service";
 
   return (
     <section className={styles.estimatorSection} aria-labelledby="estimator-title">
@@ -205,8 +120,8 @@ const EstimatorPro: React.FC = () => {
         <header className={styles.estimatorHeader}>
           <div>
             <span className={styles.eyebrow}>Instant estimate</span>
-            <h2 id="estimator-title">Estimator Pro</h2>
-            <p className={styles.headerSubtitle}>Two quick sections. A clear starting price.</p>
+            <Heading id="estimator-title">Estimator Pro</Heading>
+            <p className={styles.headerSubtitle}>Get a preliminary estimate for architectural window film or TuffSkin® surface protection in Calgary.</p>
           </div>
           <div className={styles.headerMeta}>
             <InfoTooltip />
@@ -217,14 +132,14 @@ const EstimatorPro: React.FC = () => {
           {steps.map((step, index) => {
             const isActive = activeStep === index;
             const isComplete = index < activeStep || index < furthestStep;
-            const isAccessible = index <= furthestStep;
+            const isAccessible = index === 0 || (index <= furthestStep && !!price);
             const StepIcon = step.icon;
 
             return (
               <button
                 type="button"
                 key={step.label}
-                onClick={() => goToCompletedStep(index)}
+                onClick={() => setActiveStep(index)}
                 className={`${styles.progressStep} ${
                   isActive ? styles.progressStepActive : ""
                 } ${isComplete ? styles.progressStepComplete : ""}`}
@@ -256,7 +171,7 @@ const EstimatorPro: React.FC = () => {
                     <div className={styles.stageHeading}>
                       <span>Section 1 of 2</span>
                       <h3>Build your project</h3>
-                      <p>Group matching surfaces, then choose their size and film.</p>
+                      <p>Group identical surfaces by quantity. Add a card for each different size or product.</p>
                     </div>
 
                     <div className={styles.surfaceSetupGrid}>
@@ -266,7 +181,7 @@ const EstimatorPro: React.FC = () => {
                           item={item}
                           index={index}
                           onQuantityChange={(value) =>
-                            updateSurfaceQuantity(index, value)
+                            updateSurface(index, "quantity", value)
                           }
                           onMeasurementChange={(field, value) =>
                             updateSurface(index, field, value)
@@ -278,11 +193,11 @@ const EstimatorPro: React.FC = () => {
                     </div>
 
                     <div className={styles.addSurfaceRow}>
-                      <button type="button" onClick={() => addSurfaceGroup("Window")}>
+                      <button type="button" disabled={surfaceData.length >= 20} onClick={() => addSurfaceGroup("Window")}>
                         <FaPlus aria-hidden="true" /> Windows
                       </button>
-                      <button type="button" onClick={() => addSurfaceGroup("Countertop")}>
-                        <FaPlus aria-hidden="true" /> Counters
+                      <button type="button" disabled={surfaceData.length >= 20} onClick={() => addSurfaceGroup("Stone")}>
+                        <FaPlus aria-hidden="true" /> Stone Surfaces
                       </button>
                       <span>
                         <strong>{totalSurfaces}</strong> total
@@ -296,10 +211,10 @@ const EstimatorPro: React.FC = () => {
                     <div className={styles.stageHeading}>
                       <span>Section 2 of 2</span>
                       <h3>Final check</h3>
-                      <p>Are your windows within reach?</p>
+                      {windows && <p>Will your project require specialized access equipment?</p>}
                     </div>
 
-                    <fieldset className={styles.equipmentFieldset}>
+                    {windows && <fieldset className={styles.equipmentFieldset}>
                       <legend><FaTools aria-hidden="true" /> Access</legend>
                       <div className={styles.equipmentGrid}>
                         {equipmentOptions.map((equipment) => {
@@ -322,32 +237,26 @@ const EstimatorPro: React.FC = () => {
                                 {isSelected && <FaCheck aria-hidden="true" />}
                               </span>
                               <strong>{equipment.type}</strong>
-                              <b>{equipment.price ? `+${formatCurrency(equipment.price)}` : "Included"}</b>
+
                             </label>
                           );
                         })}
                       </div>
-                    </fieldset>
+                    <small>Our team will confirm access and equipment. Not sure? <a href={send}>Send us your project details.</a></small></fieldset>}
 
                     <div className={styles.reviewBlock}>
                       <div><span>Surfaces</span><strong>{totalSurfaces}</strong></div>
-                      <div>
-                        <span>Film selected</span>
-                        <strong>
-                          {surfaceData.reduce(
-                            (total, item) =>
-                              total + (item.film.type !== "None" ? item.quantity : 0),
-                            0
-                          )}
-                        </strong>
-                      </div>
-                      <div><span>Access</span><strong>{selectedEquipment.type}</strong></div>
+                      {windows && <div><span>Access</span><strong>{selectedEquipment.type}</strong></div>}
                     </div>
+                    <p className={styles.guidance}>Preliminary estimates are for budgeting purposes only. Final pricing is subject to verified measurements, material requirements, surface condition, glass compatibility, accessibility and installation complexity.</p>
+                    <p className={styles.guidance}>On-site consultations are $75 + GST and are credited toward your project if you proceed. Additional fees may apply outside Calgary.</p>
+                    <a href={send} onClick={() => track("details_click")}>Send Project Details</a>
                   </div>
                 )}
               </motion.div>
             </AnimatePresence>
 
+            {activeStep === 0 && <p className={styles.guidance}>Security, specialty decorative or premium solar film, or glass coatings? <a href="https://wa.me/14034701687?text=Please%20help%20me%20choose%20a%20specialty%20product">Send Project Details</a></p>}
             {validationMessage && (
               <p className={styles.validationMessage} role="alert">
                 {validationMessage}
@@ -356,7 +265,7 @@ const EstimatorPro: React.FC = () => {
 
             <div className={styles.stageActions}>
               {activeStep > 0 ? (
-                <button type="button" className={styles.secondaryButton} onClick={goToPreviousStep}>
+                <button type="button" className={styles.secondaryButton} onClick={() => setActiveStep(0)}>
                   <FaChevronLeft aria-hidden="true" /> Back
                 </button>
               ) : (
@@ -364,15 +273,15 @@ const EstimatorPro: React.FC = () => {
               )}
 
               {activeStep < steps.length - 1 ? (
-                <button type="button" className={styles.primaryButton} onClick={goToNextStep}>
+                <button type="button" className={styles.primaryButton} disabled={!price} onClick={goToNextStep}>
                   Continue <FaChevronRight aria-hidden="true" />
                 </button>
               ) : (
                 <a
-                  href="https://tintitpro.setmore.com/"
+                  href={booking} onClick={() => track("consultation_click")}
                   className={styles.primaryButton}
                 >
-                  Book consult <FaClipboardCheck aria-hidden="true" />
+                  Request a Consultation <FaClipboardCheck aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -380,37 +289,23 @@ const EstimatorPro: React.FC = () => {
 
           <aside className={styles.estimatePanel} aria-live="polite">
             <div className={styles.estimatePanelTop}>
-              <span>Estimate</span>
+              <span>Preliminary estimate</span>
               <FaRulerCombined aria-hidden="true" />
             </div>
-            <strong className={styles.estimateTotal}>{formatCurrency(estimatedCost)}</strong>
-            <p>CAD · preliminary</p>
-
+            {price ? <>
+              <dl className={styles.breakdown}>
+                <div><dt>Subtotal</dt><dd>{formatCurrency(price.subtotal / 100)} CAD</dd></div>
+                <div><dt>GST (5%)</dt><dd>{formatCurrency(price.gst / 100)}</dd></div>
+              </dl>
+              <span>Estimated total · CAD</span>
+              <strong className={styles.estimateTotal}>{formatCurrency(price.total / 100)}</strong>
+              <small>Final pricing is confirmed after project review.</small>
+            </> : failed ? <button type="button" onClick={() => {setResult(undefined); setRetry(n => n+1);}}>Estimate unavailable. Retry</button>
+              : <small>{key ? "Calculating…" : "Complete each card to see your total including GST."}</small>}
             <dl className={styles.projectFacts}>
-              <div>
-                <dt>Surfaces</dt>
-                <dd>{totalSurfaces}</dd>
-              </div>
-              <div>
-                <dt>Films</dt>
-                <dd>
-                  {surfaceData.reduce(
-                    (total, item) =>
-                      total + (item.film.type !== "None" ? item.quantity : 0),
-                    0
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>Access</dt>
-                <dd>{selectedEquipment.type}</dd>
-              </div>
+              <div><dt>Surfaces</dt><dd>{totalSurfaces}</dd></div>
+              {windows && <div><dt>Access</dt><dd>{selectedEquipment.type}</dd></div>}
             </dl>
-
-            <div className={styles.estimateNote}>
-              <FaTools aria-hidden="true" />
-              <p>Final pricing is confirmed after consultation.</p>
-            </div>
           </aside>
         </div>
       </div>
@@ -421,7 +316,7 @@ const EstimatorPro: React.FC = () => {
 interface SurfaceSetupCardProps {
   item: SurfaceData;
   index: number;
-  onQuantityChange: (value: number) => void;
+  onQuantityChange: (value: string) => void;
   onMeasurementChange: (field: "length" | "width", value: string) => void;
   onFilmChange: (value: string) => void;
   onRemove: () => void;
@@ -441,10 +336,10 @@ const SurfaceSetupCard = ({
         {item.surface === "Window" ? <FaRegWindowMaximize aria-hidden="true" /> : <FaThLarge aria-hidden="true" />}
       </span>
       <div>
-        <strong>{item.surface === "Window" ? "Windows" : "Counters"}</strong>
+        <strong>{item.surface === "Window" ? "Windows" : "Stone Surfaces"}</strong>
         <small>
           {item.quantity} {item.surface.toLowerCase()}
-          {item.quantity === 1 ? "" : "s"}
+          {item.quantity === "1" ? "" : "s"}
         </small>
       </div>
       <button type="button" onClick={onRemove} aria-label={`Remove ${item.surface} card`}>
@@ -457,7 +352,7 @@ const SurfaceSetupCard = ({
       <div className={styles.counterControl}>
         <button
           type="button"
-          onClick={() => onQuantityChange(item.quantity - 1)}
+          onClick={() => onQuantityChange(String(Math.max(1, Number(item.quantity) - 1)))}
           aria-label={`Reduce ${item.surface} quantity`}
         >
           −
@@ -467,12 +362,12 @@ const SurfaceSetupCard = ({
           min="1"
           max="20"
           value={item.quantity}
-          onChange={(event) => onQuantityChange(Number(event.target.value))}
+          onChange={(event) => onQuantityChange(event.target.value)}
           aria-label={`${item.surface} quantity for this size`}
         />
         <button
           type="button"
-          onClick={() => onQuantityChange(item.quantity + 1)}
+          onClick={() => onQuantityChange(String(Number(item.quantity) + 1))}
           aria-label={`Increase ${item.surface} quantity`}
         >
           +
@@ -482,18 +377,18 @@ const SurfaceSetupCard = ({
 
     <div className={styles.measurementGrid}>
       <MeasurementInput
-        id={`length-${index}`}
+        id={`width-${index}`}
         icon={<FaArrowsAltH aria-hidden="true" />}
         label="Width"
-        value={item.length}
-        onChange={(value) => onMeasurementChange("length", value)}
-      />
-      <MeasurementInput
-        id={`width-${index}`}
-        icon={<FaArrowsAltV aria-hidden="true" />}
-        label="Height"
         value={item.width}
         onChange={(value) => onMeasurementChange("width", value)}
+      />
+      <MeasurementInput
+        id={`length-${index}`}
+        icon={<FaArrowsAltV aria-hidden="true" />}
+        label={item.surface === "Window" ? "Height" : "Length"}
+        value={item.length}
+        onChange={(value) => onMeasurementChange("length", value)}
       />
     </div>
 
@@ -501,21 +396,15 @@ const SurfaceSetupCard = ({
       <FaFilm aria-hidden="true" />
       <span>
         <small>Film type</small>
-        <select value={item.film.type} onChange={(event) => onFilmChange(event.target.value)}>
-          {filmTypes
-            .filter((film) =>
-              item.surface === "Countertop"
-                ? film.type === "TuffSkin®"
-                : film.type !== "TuffSkin®"
-            )
-            .map((film) => (
-              <option key={film.type} value={film.type}>
-                {film.type}
-              </option>
-            ))}
+        <select value={item.film} onChange={(event) => onFilmChange(event.target.value)}>
+          {item.surface === "Window" && <option value="">Select film type</option>}
+          {(item.surface === "Window" ? films : [stoneFilm]).map(film => <option key={film}>{film}</option>)}
         </select>
       </span>
     </label>
+    <p className={styles.guidance}>{item.surface === "Window"
+      ? "Not all films are compatible with every window. For triple-pane glass we offer exterior films only, subject to compatibility. Our team will confirm suitability."
+      : "Enter each countertop, island, vanity, table or backsplash separately. TuffSkin® is for natural stone such as marble and onyx. For engineered surfaces, contact us for a tailored recommendation."}</p>
   </article>
 );
 
@@ -523,36 +412,37 @@ interface MeasurementInputProps {
   id: string;
   icon: React.ReactNode;
   label: string;
-  value: number | "";
+  value: string;
   onChange: (value: string) => void;
 }
 
 const MeasurementInput = ({ id, icon, label, value, onChange }: MeasurementInputProps) => (
-  <label className={styles.measurementField} htmlFor={id}>
+  <div className={styles.measurementField}>
     <span className={styles.measurementHeader}>
       <span className={styles.measurementLabel}>{icon}{label}</span>
-      <strong>{value === "" ? "Not set" : `${value} in`}</strong>
+      <label><input className={styles.dimension} type="number" min="0.000001" max="240" step="any" inputMode="decimal" placeholder="—" aria-label={`${label} in inches`} value={value} onChange={e => onChange(e.target.value)} /> in</label>
     </span>
     <input
       id={id}
       type="range"
       min="0"
       max="240"
-      step="1"
+      step="any"
+      aria-label={`${label} slider in inches`}
       value={value === "" ? 0 : value}
       aria-valuetext={value === "" ? "Not set" : `${value} inches`}
       style={
         {
-          "--slider-progress": `${((value === "" ? 0 : value) / 240) * 100}%`,
+          "--slider-progress": `${(Math.min(240, Math.max(0, Number(value))) / 240) * 100}%`,
         } as React.CSSProperties
       }
-      onInput={(event) => onChange(event.currentTarget.value)}
+      onChange={(event) => onChange(String(Math.round(Number(event.currentTarget.value) * 8) / 8))}
     />
     <span className={styles.measurementScale} aria-hidden="true">
       <small>0</small>
       <small>240 in</small>
     </span>
-  </label>
+  </div>
 );
 
 export default EstimatorPro;
