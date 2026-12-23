@@ -106,7 +106,9 @@ export default function Landing() {
         </Suspense>
       </section>
 
-      <div className={styles.parallaxBanner}></div>
+      <ViewportMount minHeight={200}>
+        <div className={styles.parallaxBanner} />
+      </ViewportMount>
 
       {/* 8️⃣ FAQ */}
       <section id="faq" className="relative isolate">

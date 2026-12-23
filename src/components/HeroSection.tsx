@@ -47,19 +47,17 @@ const Hero = () => {
     if (node) observer.observe(node)
 
     const video = videoRef.current
-    if (video) {
-      video.muted = true
-      video.defaultMuted = true
-      video.playsInline = true
-
-      const tryPlay = () => {
-        video.play().catch(() => {})
+    // Only switch sources if a wider viewport exposes the edge of a crop.
+    const observerSize = new ResizeObserver(([{ contentRect }]) => {
+      if (video && video.videoWidth && video.videoWidth < 1280 &&
+          contentRect.width * video.videoHeight > contentRect.height * video.videoWidth) {
+        video.load()
       }
-
-      tryPlay()
-    }
+    })
+    if (video) observerSize.observe(video)
 
     return () => {
+      observerSize.disconnect()
       observer.disconnect()
     }
   }, [])
@@ -88,7 +86,7 @@ const Hero = () => {
 
   return (
     <>
-      <link rel="preload" as="image" href="/images/websitefallback.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/hero-opening.webp" fetchPriority="high" />
       <section className={styles.hero}>
         <div className={styles.heroMedia}>
           <video
@@ -99,11 +97,10 @@ const Hero = () => {
             loop
             playsInline
             preload="metadata"
-            poster="/images/websitefallback.webp"
-            onLoadedData={() => {
-              videoRef.current?.play().catch(() => {})
-            }}
+            poster="/images/hero-opening.webp"
           >
+            <source media="(max-aspect-ratio: 9/16)" src="/video/hero-phone.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
+            <source media="(orientation: portrait)" src="/video/hero-portrait.mp4" type='video/mp4; codecs="av01.0.04M.08"' />
             <source src="/video/hero-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
             <source src="/video/tintitproHero.mp4" type="video/mp4" />
           </video>
