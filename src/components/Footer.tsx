@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "../styles/Footer.module.css";
 import { MdLocationOn } from "react-icons/md";
-import { motion, easeOut } from "framer-motion";
+import { useRef } from "react";
+import { motion, easeOut, useInView } from "framer-motion";
 import SocialLinks from "./SocialLinks";
 import {
   FaClipboard,
@@ -23,6 +24,8 @@ const floatUp = {
 };
 
 const Footer = () => {
+  const mapRef = useRef<HTMLIFrameElement>(null);
+  const loadMap = useInView(mapRef, { once: true, margin: "600px 0px" });
   const hasServiceCta = ["/tuffskin", "/glass-surface-coatings"].includes(usePathname());
   const handleWhatsAppClick = () => {
     const phoneNumber = "+4034701687";
@@ -282,7 +285,8 @@ const Footer = () => {
           </div>
 
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102410.96638528618!2d-114.18252740611754!3d51.02734996478432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53717000c3bfb93f%3A0x2f4e48ed62761efb!2sCalgary%2C%20AB%2C%20Canada!5e0!3m2!1sen!2sus!4v1710600000000"
+            ref={mapRef}
+            src={loadMap ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102410.96638528618!2d-114.18252740611754!3d51.02734996478432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53717000c3bfb93f%3A0x2f4e48ed62761efb!2sCalgary%2C%20AB%2C%20Canada!5e0!3m2!1sen!2sus!4v1710600000000" : undefined}
             width="100%"
             height="150"
             style={{ border: 0 }}
