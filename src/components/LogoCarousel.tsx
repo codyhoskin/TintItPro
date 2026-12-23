@@ -3,11 +3,11 @@ import styles from "../styles/LogoCarousel.module.css";
 import TitleSection from "./TitleSection";
 
 const partnerLogos = [
-  "/images/armorcoat.svg",
+  "/images/armorcoat.webp",
   "/images/panorama.webp",
   "/images/solarguard.png",
   "/images/tuffskin-web.png",
-  "/images/certifiedBadge.svg",
+  "/images/certifiedBadge.webp",
 ];
 
 const LogoCarousel = () => {
