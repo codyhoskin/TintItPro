@@ -46,7 +46,17 @@ const TuffSkinPage: React.FC = () => {
   return (
     <main className={styles.pageWrapper}>
       <section className={styles.heroSection}>
-        <Image className={styles.cover} src="/images/tuffskin/IMG_2177.JPG" alt="Veined stone kitchen island and matching backsplash" fill sizes="100vw" preload />
+        {/* Pre-sized files let the browser fetch the hero without waiting for image conversion. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={styles.cover}
+          src="/images/tuffskin/island-1080.webp"
+          srcSet="/images/tuffskin/island-750.webp 750w, /images/tuffskin/island-1080.webp 1080w, /images/tuffskin/island-1920.webp 1920w, /images/tuffskin/island-3024.webp 3024w"
+          sizes="100vw"
+          fetchPriority="high"
+          alt="Veined stone kitchen island and matching backsplash"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        />
         <nav aria-label="Breadcrumb"><Link href="/">Home</Link> &nbsp; / &nbsp; TuffSkin®</nav>
         <div className={styles.heroCopy}>
           <Image src="/images/TuffSkin-logo-whtpurp.png" alt="TuffSkin® Surface Protection" width={300} height={90} className={styles.themedLogo}/>
@@ -80,7 +90,7 @@ const TuffSkinPage: React.FC = () => {
     </ul>
     <div className={styles.split}>
       <div>
-        <Image className={styles.sample} src="/images/tuffskin/TuffSkin3.jpeg" width={640} height={360} alt="Long stone dining table with dark veining" />
+        <Image className={styles.sample} src="/images/tuffskin/TuffSkin3.jpeg" width={640} height={360} sizes="(max-width: 760px) 90vw, (max-width: 1244px) 43vw, 530px" fetchPriority="low" alt="Long stone dining table with dark veining" />
         <h2>Which surfaces can TuffSkin® protect?</h2>
         <p>Our primary focus is protecting delicate natural stone, including marble, onyx and travertine. We assess the stone type, finish, condition and intended use before recommending protection. TuffSkin® can be considered for suitable flat stone surfaces throughout residential and commercial spaces.</p>
         <h3>Residential</h3><p>Kitchen islands, countertops, bathroom vanities, dining tables and bar tops.</p>
@@ -88,7 +98,7 @@ const TuffSkinPage: React.FC = () => {
         <p>Flat waterfall faces and slab backsplashes can be assessed separately. We don’t wrap curved edges or install this film on floors. Existing damage may need restoration first.</p>
       </div>
       <div>
-        <Image className={styles.sample} src="/images/tuffskin/IMG_0413.JPG" width={640} height={360} alt="Close-up of natural veining across a countertop" />
+        <Image className={styles.sample} src="/images/tuffskin/IMG_0413.JPG" width={640} height={360} sizes="(max-width: 760px) 90vw, (max-width: 1244px) 43vw, 530px" fetchPriority="low" alt="Close-up of natural veining across a countertop" />
         <h2>Satin or Gloss – which finish is right for your stone?</h2>
         <h3>Satin</h3><p>A softer, lower-sheen appearance, especially suited to honed marble and often preferred for everyday use.</p>
         <h3>Gloss</h3><p>A polished, reflective appearance that may complement polished stone. Surface scratches can be more noticeable on high-gloss finishes.</p>

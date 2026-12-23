@@ -81,8 +81,9 @@ const MovieViewingComponent: React.FC = () => {
               alt={`Thumbnail for ${title}`}
               fill
               quality={85}
-              priority
-              sizes="(max-width: 768px) 100vw, 1200px"
+              loading="lazy"
+              fetchPriority="low"
+              sizes="(max-width: 760px) 90vw, (max-width: 1244px) 43vw, 530px"
               style={{ objectFit: "cover" }}
               onError={() =>
                 setThumbnailSrc(
