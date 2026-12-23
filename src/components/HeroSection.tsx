@@ -16,15 +16,23 @@ import LogoCarousel from "./LogoCarousel";
 import { LogoSkeleton } from "./Skeletons";
 import GoogleReviews from "./GoogleReviews";
 
+// Start the original stagger at first paint, independently of hydration.
+const entrance = {
+  actions: { animation: `${styles.rise} 600ms ease 80ms backwards` },
+  heading: { animation: `${styles.rise} 800ms ease 160ms backwards`, "--rise": "16px" },
+  intro: { animation: `${styles.rise} 750ms ease 80ms backwards`, "--rise": "20px", "--blur": "4px" },
+  windows: { animation: `${styles.rise} 900ms ease 160ms backwards`, "--rise": "24px", "--blur": "5px" },
+  stone: { animation: `${styles.rise} 1050ms ease 240ms backwards`, "--rise": "28px", "--blur": "6px" },
+  badge: { animation: `${styles.rise} 800ms ease 330ms backwards`, transform: "rotate(-4deg)", "--tilt": "-4deg" },
+  benefits: { animation: `${styles.rise} 1s ease 360ms backwards`, "--rise": "12px" },
+};
+
 const Hero = () => {
   const buttonRef = useRef<HTMLAnchorElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHeroVisible(true), 80)
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -52,7 +60,6 @@ const Hero = () => {
     }
 
     return () => {
-      clearTimeout(timer)
       observer.disconnect()
     }
   }, [])
@@ -81,6 +88,7 @@ const Hero = () => {
 
   return (
     <>
+      <link rel="preload" as="image" href="/images/websitefallback.webp" fetchPriority="high" />
       <section className={styles.hero}>
         <div className={styles.heroMedia}>
           <video
@@ -96,6 +104,7 @@ const Hero = () => {
               videoRef.current?.play().catch(() => {})
             }}
           >
+            <source src="/video/hero-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
             <source src="/video/tintitproHero.mp4" type="video/mp4" />
           </video>
           <div className={styles.heroOverlay} />
@@ -109,9 +118,7 @@ const Hero = () => {
               gap: "12px",
               flexWrap: "wrap",
               marginTop: "16px",
-              opacity: heroVisible ? 1 : 0,
-              transform: heroVisible ? "translateY(0px)" : "translateY(10px)",
-              transition: "opacity 0.6s ease, transform 0.6s ease",
+              ...entrance.actions,
             }}
           >
             <Link
@@ -176,10 +183,7 @@ const Hero = () => {
 
           <div
             style={{
-              opacity: heroVisible ? 1 : 0,
-              transform: heroVisible ? "translateY(0px)" : "translateY(16px)",
-              transition: "opacity 0.8s ease, transform 0.8s ease",
-              transitionDelay: "0.08s",
+              ...entrance.heading,
             }}
           >
             <div
@@ -210,13 +214,7 @@ const Hero = () => {
                   style={{
                     display: "block",
                     color: "#0042DD",
-                    opacity: heroVisible ? 1 : 0,
-                    transform: heroVisible
-                      ? "translateY(0px)"
-                      : "translateY(20px)",
-                    filter: heroVisible ? "blur(0px)" : "blur(4px)",
-                    transition:
-                      "opacity 0.75s ease, transform 0.75s ease, filter 0.75s ease",
+                    ...entrance.intro,
                   }}
                 >
                   Protect your
@@ -226,14 +224,7 @@ const Hero = () => {
                   style={{
                     display: "block",
                     color: "#ffffff",
-                    opacity: heroVisible ? 1 : 0,
-                    transform: heroVisible
-                      ? "translateY(0px)"
-                      : "translateY(24px)",
-                    filter: heroVisible ? "blur(0px)" : "blur(5px)",
-                    transition:
-                      "opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease",
-                    transitionDelay: "0.08s",
+                    ...entrance.windows,
                   }}
                 >
                   Windows, Glass &
@@ -243,14 +234,7 @@ const Hero = () => {
                   style={{
                     display: "block",
                     color: "#d6e7f3",
-                    opacity: heroVisible ? 1 : 0,
-                    transform: heroVisible
-                      ? "translateY(0px)"
-                      : "translateY(28px)",
-                    filter: heroVisible ? "blur(0px)" : "blur(6px)",
-                    transition:
-                      "opacity 1.05s ease, transform 1.05s ease, filter 1.05s ease",
-                    transitionDelay: "0.16s",
+                    ...entrance.stone,
                   }}
                 >
                   Natural Stone Surfaces
@@ -263,12 +247,7 @@ const Hero = () => {
                   right: "0px",
                   top: "0px",
                   zIndex: 2,
-                  opacity: heroVisible ? 1 : 0,
-                  transform: heroVisible
-                    ? "translateY(0px) rotate(-4deg)"
-                    : "translateY(10px) rotate(-4deg)",
-                  transition: "opacity 0.8s ease, transform 0.8s ease",
-                  transitionDelay: "0.25s",
+                  ...entrance.badge,
                 }}
               >
                 <div
@@ -303,10 +282,7 @@ const Hero = () => {
                 alignItems: "center",
                 marginBottom: "30px",
                 maxWidth: "980px",
-                opacity: heroVisible ? 1 : 0,
-                transform: heroVisible ? "translateY(0px)" : "translateY(12px)",
-                transition: "opacity 1s ease, transform 1s ease",
-                transitionDelay: "0.28s",
+                ...entrance.benefits,
               }}
             >
               <span style={benefitPillStyle}>
